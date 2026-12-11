@@ -271,7 +271,7 @@ h1{margin:20px 0 8px}.lead{font-size:15px;margin-bottom:20px}.tile{padding:8px 8
 <p class="lead">Elige una opción y te ayudamos a hacerla realidad.</p>
 <div class="shelf" id="shelf"></div>
 <div id="steps"></div>
-<label class="askl" for="q">¿No lo encuentras? Cuéntanos qué necesitas.</label>
+<label class="askl" for="q">O cuéntanos con tus palabras</label>
 <form class="ask" id="f"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#8f80f7"/></svg><input id="q" autocomplete="off"><button>Enviar</button></form>
 </div>
 <div id="idv"><div class="acc"><div><h1 id="headline"></h1><p class="sub" id="sub"></p></div><div class="spot" id="spot"></div></div><div class="secblk"><div class="bh"><h2>También puede interesar</h2></div><div class="sec" id="sec"></div></div></div>
@@ -339,16 +339,16 @@ const INT=[[
   L('Transferir un dominio','Traer a DonWeb uno que ya existe.','transferencia-dominios'),
   L('Correo profesional','Casillas con tu dominio y webmail propio.','email-profesional')]}
 ],[
- {id:'app',n:'Servidor para mi app',s:'Publica tu app: Node.js, Laravel, Python, Docker o tu stack favorito.',a:'node',bg:'var(--mint)',q:'¿Con qué tecnología?',o:[
+ {id:'app',n:'Un servidor para mi app',s:'Publica tu app: Node.js, Laravel, Python, Docker o tu stack favorito.',a:'node',bg:'var(--mint)',q:'¿Con qué tecnología?',o:[
   L('Node.js','Node, NPM, PM2, Nginx y Certbot.','cloud-nodejs-hosting','JS'),L('Laravel','PHP, MariaDB, Composer y Nginx.','cloud-laravel-hosting','La'),L('Docker','Docker y Compose listos.','cloud-docker-hosting','Dk'),L('.NET','Framework, Core y MS SQL, con IIS.','windows-hosting','.N'),
   {x:1,n:'Despliega tu app con IA, en minutos',d:'Conecta tu repositorio y la IA prepara el servidor, instala lo necesario y la pone online. Sin configurar nada a mano.',u:U('cloud-server-con-despliegue-ia'),c:'Probar ahora'}]},
  {id:'ready',c4:1,n:'Stack, panel o app lista',s:'n8n, Supabase, Coolify, Odoo, cPanel y más, con un clic, listos en minutos.',a:'n8n',bg:'var(--peach)',q:'¿Qué quieres instalar?',o:[
   'Apps',L('n8n','Automatizar tareas e integrar IA.','cloud-n8n-hosting','n8'),L('OpenClaw','Agentes de IA activos 24/7.','cloud-openclaw-hosting','OC'),L('Odoo','ERP open source listo para usar.','cloud-odoo-hosting','Od'),L('Moodle','Plataforma educativa.','cloud-moodle-hosting','Mo'),L('Directus','Apps y APIs sin código.','cloud-directus-hosting','Di'),L('Strapi','CMS headless.','cloud-strapi-hosting','St'),L('Ghost','Blog y newsletter.','cloud-ghost-hosting','Gh'),
   'Bases de datos y backends',L('Supabase','Base de datos, auth y APIs.','cloud-supabase-hosting','Sb'),L('MongoDB','Base de datos MongoDB en Cloud.','cloud-mongodb-hosting','Mg'),L('Appwrite','Backend para apps web y mobile.','cloud-appwrite-hosting','Aw'),
   'Paneles',L('cPanel','El panel líder, con WHM.','cloud-cpanel-hosting','cP'),L('Coolify','Despliegues desde Git.','cloud-coolify-hosting','Co'),L('CloudPanel','Sitios y apps, muy eficiente.','cloud-cloudpanel-hosting','CP'),L('CyberPanel','Con OpenLiteSpeed.','cloud-cyberpanel-hosting','Cy'),L('EasyPanel','Apps en contenedores.','cloud-easypanel-hosting','EP')]},
- {id:'api',n:'Email y WhatsApp por API',s:'Confirmaciones y avisos desde tu app, con EnvíaloSimple.',a:'mailbolt',bg:'var(--sky)',q:'¿Qué necesitas enviar?',o:[
+ {id:'api',n:'Enviar email y WhatsApp',s:'Confirmaciones, alertas y otros mensajes por API desde tu app.',a:'mailbolt',bg:'var(--sky)',q:'¿Qué necesitas enviar?',o:[
   L('Email transaccional','Envíos por API o SMTP relay, con EnvíaloSimple.','email-transaccional')]},
- {id:'gpu',n:'Servidor con GPU para IA',s:'Bare metal para entrenar y correr tus modelos.',a:'gpu',bg:'var(--lav)',q:'¿Para qué lo necesitas?',o:[
+ {id:'gpu',n:'Servidor con GPU para IA',s:'Entrena y corre tus modelos de IA con total control y privacidad.',a:'gpu',bg:'var(--lav)',q:'¿Para qué lo necesitas?',o:[
   L('Entrenar modelos','Fine-tuning y entrenamiento con GPU dedicada.','servidores-dedicados-gpu'),L('Correr modelos de lenguaje','Inferencia privada de LLM en tu servidor.','servidores-dedicados-gpu'),L('Agentes de IA','Automatizaciones y agentes con GPU propia.','servidores-dedicados-gpu')]}
 ],[
  {id:'cloud',n:'Cloud Servers',s:'Recursos a medida y escalables.',a:'cloud',bg:'var(--sky)',q:'¿Cómo lo quieres?',o:[
