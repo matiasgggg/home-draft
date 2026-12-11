@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home DonWeb v8</title>
+<meta name="claude:search" content="Propuesta de home para un proveedor de hosting y dominios, con buscador de dominios, una pantalla inicial con cuatro tarjetas de proyecto y un segundo paso con opciones. Las tarjetas del bloque principal usan colores más intensos y el resto de la página tonos pastel. Incluye planes, dominios, tecnologías y soporte, y un simulador de cuentas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: venta amable, sin vender en la home: cada opción lleva a la landing del producto.
+   IDEA: el contenido de la Opción 2 (perfil, intención, opción) con la piel de la Opción 4.
+   PICTURE: cuatro intenciones ilustradas en pastel y un segundo paso que se abre debajo.
+   COLOUR: lavanda, menta, durazno, cielo y manteca: más intensos en las tarjetas del bloque principal, pastel en el resto; el negro queda para la acción.
+   TYPE y LAYOUT: Plus Jakarta Sans; nav, buscador de dominios, bloque blanco con brillos y pregunta libre al final. */
+:root{--ink:#1c1b22;--soft:#6b6a78;--line:#ecebf2;--bg:#f0f0f0;
+--lav:#e9e2ff;--mint:#d9f2e5;--peach:#ffe2d3;--sky:#dbeaff;--butter:#ffefc2;
+--vio:#7c6cf2;--g1:var(--lav);--g2:var(--peach);--f:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:15px/1.55 var(--f);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0}
+nav .wrap{display:flex;align-items:center;gap:30px}
+.logo{background:#ff6600;color:#fff;font-weight:700;padding:2px 10px;border-radius:8px;letter-spacing:-.3px}
+nav ul{display:flex;gap:24px;list-style:none;font-size:14px;color:var(--soft)}
+nav .r{margin-left:auto;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:40px;padding:7px 18px}
+.dbar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:60px;padding:7px 7px 7px 26px;margin:4px 0 18px;box-shadow:0 0 0 1px var(--line),0 14px 34px -20px #6b5ce766}
+.dbar:focus-within{box-shadow:0 0 0 2px var(--vio),0 14px 34px -20px #6b5ce799}
+.dbar input{flex:1;font-size:16px;padding:11px 0;outline:none}
+.dbar input::placeholder{color:#9a99a8}
+.dbar button{background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:13px 26px;border-radius:60px;white-space:nowrap}
+.stage{position:relative;background:#fff;border-radius:36px;padding:30px 34px 34px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.stage::before,.stage::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none;transition:background .6s;opacity:.4}
+.stage::before{width:640px;height:640px;left:-200px;top:-300px;background:radial-gradient(closest-side,var(--g1),transparent)}
+.stage::after{width:600px;height:600px;right:-180px;bottom:-300px;background:radial-gradient(closest-side,var(--g2),transparent)}
+.stage>*{position:relative;z-index:1}
+.ptabs{display:flex;justify-content:center}
+.ptabs div{display:inline-flex;gap:4px;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:60px;padding:5px}
+.ptabs button{padding:10px 20px;border-radius:60px;font-size:14.5px;font-weight:600;color:var(--soft);transition:background .2s,color .2s;white-space:nowrap}
+.ptabs button:hover{color:var(--ink)}
+.ptabs button.on{background:var(--ink);color:#fff}
+.ptabs .s{display:none}
+#pick{display:none}#anon.pick #pick{display:block}#anon.pick>:not(#pick,#f,.askl){display:none}
+#pick .lead{margin-bottom:34px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 auto 8px}
+.pc{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--t);border-radius:30px;padding:12px 12px 24px;transition:transform .25s,box-shadow .25s;animation:rise .55s both;animation-delay:calc(var(--i)*90ms)}
+.pc:hover{transform:translateY(-6px);box-shadow:0 24px 40px -22px #6b5ce790}
+.pc .ic{display:block;background:#ffffffa6;border-radius:22px;margin-bottom:20px}
+.pc .ic svg{display:block;width:100%;height:auto;max-height:190px}
+.pc .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px}
+.pc b{font-size:clamp(17px,1.5vw,19.5px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.pc .s{display:block;font-size:14px;color:var(--soft);padding:6px 8px 0}
+.pc .tx{display:flex;flex-direction:column;flex:1}.pc .tg{align-self:flex-start}.pc .r{justify-content:flex-start;padding:0 8px}.pc .ar{display:inline-block;vertical-align:middle;margin:-2px 0 0 6px;color:var(--ink);transition:transform .25s}.pc:hover .ar{transform:translateX(4px)}.tile .ar{display:inline-block;vertical-align:middle;margin:-2px 0 0 6px;color:var(--ink);transition:transform .25s}.tile:hover .ar{transform:translateX(4px)}.tile.on .ar{transform:rotate(90deg)}
+.pc .tg{display:inline-block;font-size:12px;font-weight:600;background:#ffffffb8;border-radius:30px;padding:3px 10px;margin:0 8px 8px;white-space:nowrap}.pc .tsh{display:none}
+.pc .go{position:absolute;top:22px;right:22px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);transition:transform .25s}
+.pc:hover .go{transform:translateX(3px)}
+.flyp{position:fixed;z-index:20;overflow:hidden;pointer-events:none;box-shadow:0 18px 40px -24px #6b5ce780}
+.flyc{position:absolute;left:0;top:0;animation:none!important;background:none!important;transform-origin:50% 35%}
+.flyl{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;white-space:nowrap;opacity:0}
+#anon.land .ptabs div{animation:fadein .4s .7s both}#anon.land h1,#anon.land .lead{animation:rise .55s .8s both}
+#anon.land .tile{animation-delay:calc(.95s + var(--i)*80ms)}#anon.land .askl,#anon.land .ask{animation:rise .5s 1.3s both}
+@keyframes fadein{from{opacity:0}}
+@media(max-width:1240px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr;max-width:520px}.pc{flex-direction:row;align-items:center;padding:10px;gap:14px}.pc .ic{width:110px;flex:none;margin:0}.pc .tx{flex:1}.pc b{font-size:19px}.pc .r{padding:0}.pc .s{padding:4px 0 0;font-size:13.5px}.pc .tg{margin:0 0 6px}.pc .go{width:34px;height:34px;top:50%;right:14px;transform:translateY(-50%)}.pc:hover .go{transform:translateY(-50%)}}
+@media(max-width:600px){.pc .tl{display:none}.pc .tsh{display:inline}.pc .ic{width:84px}.pc b{font-size:17px}.pc .go{width:30px;height:30px}.pc .s{font-size:13px}}
+h1{text-align:center;font-size:clamp(32px,3.4vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.06;margin:26px 0 10px}
+.lead{text-align:center;font-size:16.5px;color:var(--soft);margin:0 auto 28px}
+.shelf{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;text-align:left;background:var(--t);border-radius:28px;padding:10px 10px 20px;border:2px solid transparent;transition:transform .25s,box-shadow .25s,border-color .2s;animation:rise .5s both;animation-delay:calc(var(--i)*70ms)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 32px -20px #6b5ce780}
+.tile.on{border-color:var(--ink)}
+.tile .ic{display:block;background:#ffffffa6;border-radius:20px;margin-bottom:16px}
+.tile .ic svg{display:block;width:100%;height:auto;max-height:150px}
+.tile b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2;padding:0 10px}
+.tile span.s{display:block;font-size:13.5px;color:var(--soft);padding:4px 10px 0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.stp{margin-top:16px;background:var(--stbg,#faf9fc);border-radius:28px;padding:24px 26px 26px;box-shadow:0 0 0 1px var(--line);animation:rise .4s both}
+.stp .sh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.stp .n{display:inline-block;font-size:12.5px;font-weight:600;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:30px;padding:4px 12px}
+.stp .n i{font-style:normal;color:var(--soft);font-weight:500}
+.stp h3{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.stp .x{flex:none;font-size:13.5px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:40px;padding:7px 16px}
+.cg{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--soft);margin:4px 2px -2px}.cg:not(:first-child){margin-top:10px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ch{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px 48px 14px 14px;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.ch:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--ink)}
+.ch .mono{flex:none;width:44px;height:44px;border-radius:14px;background:var(--t);display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:-.02em}
+.ch b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.ch span.d{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.ch .go{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.ch .go svg{width:11px;height:11px}
+.ch:hover .go{background:var(--ink);color:#fff}
+.chx{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:#d6cbff;color:var(--ink);border-radius:20px;padding:14px 16px 14px 14px;transition:transform .2s,box-shadow .2s}
+.chx:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px #6b5ce799}
+.chx .sp{flex:none;width:56px;height:56px;border-radius:16px;background:#ffffffc7;display:grid;place-items:center}
+.chx .tx{flex:1}
+.chx b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.chx .tx>span{display:block;font-size:13px;color:#1c1b22c2;margin-top:3px;line-height:1.4}
+@media(min-width:1001px){.chs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.chs.wide{grid-template-columns:repeat(3,minmax(0,1fr))}.chx{grid-column:span 2}}
+@media(max-width:600px){.chx{flex-wrap:wrap}.chx .pill{width:100%}}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dl div{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:40px;padding:7px 7px 7px 18px;box-shadow:0 0 0 1px var(--line)}
+.dl b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:60px;background:var(--ink);color:#fff;white-space:nowrap}
+.askl{display:block;text-align:center;font-size:16.5px;color:var(--soft);margin:30px auto 10px}
+.ask{margin:0 auto;max-width:740px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:60px;padding:6px 6px 6px 20px;box-shadow:0 0 0 1px var(--line)}
+.ask:focus-within{box-shadow:0 0 0 2px var(--vio)}
+.ask svg{width:18px;height:18px;flex:none;transform:translateY(1.5px)}
+.ask label{font-size:14px;font-weight:600;white-space:nowrap}
+#q{flex:1;font-size:15px;outline:none;padding:8px 0 10px}
+#q::placeholder{color:#9a99a8}
+.ask button{background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:60px}
+#idv{display:none}#idv.on{display:block}#anon.off{display:none}
+#idv .acc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+#idv h1{text-align:left;font-size:clamp(32px,3.4vw,50px);margin:0 0 14px;max-width:16ch}
+#idv .sub{font-size:16px;color:var(--soft);max-width:36ch}
+.spot{background:var(--card,var(--lav));border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:22px}
+.spot.in{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.spot .top{display:flex;gap:18px;align-items:center}
+.spot .art{flex:none;width:112px}
+.spot .art svg{display:block;width:100%;height:auto}
+.badge{display:inline-block;font-size:12px;font-weight:600;background:#ffffffcc;padding:3px 11px;border-radius:30px;margin-bottom:8px}
+.spot h3{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.spot p.x{color:var(--soft);font-size:14.5px;margin-top:4px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.plan{background:#fff;border-radius:22px;padding:18px;position:relative;display:flex;flex-direction:column}
+.plan.rec{box-shadow:0 0 0 2px var(--ink)}
+.plan.rec::before{content:"Más elegido";position:absolute;top:-11px;left:16px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:30px}
+.plan i{font-style:normal;font-size:12.5px;color:var(--soft)}
+.plan b{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+.plan em{font-style:normal;font-size:13px;color:var(--soft);margin:10px 0 14px}
+.plan em strong{font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+#idv .pill{font-size:14px;padding:11px 20px}
+.plan .pill{margin-top:auto;width:100%}
+.pricebox,.talk{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:18px 20px}
+.pricebox p{font-size:14px;color:var(--soft)}
+.pricebox strong{font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.talk b{display:block;font-size:16px;font-weight:600}
+.talk i{font-style:normal;font-size:13px;color:var(--soft)}
+#idv .dl{grid-template-columns:1fr;gap:8px}
+#idv .dl .pill{font-size:12.5px;padding:8px 14px}
+.secblk{margin-top:26px;background:#faf9fc;border-radius:28px;padding:20px 22px 22px}
+.secblk .bh{margin-bottom:14px}
+.secblk h2{font-size:18px;font-weight:600;letter-spacing:-.015em}
+.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stile{display:flex;align-items:center;gap:14px;text-align:left;background:var(--t);border-radius:24px;padding:12px 18px 12px 12px;transition:transform .25s,box-shadow .25s}
+.stile:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px #6b5ce766}
+.stile .ic{flex:none;width:76px;height:64px;background:#ffffffb3;border-radius:18px;display:grid;place-items:center}
+.stile .ic svg{width:70px;height:auto}
+.stile .tx{flex:1}
+.stile b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.stile .tx>span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.stile .tx>span strong{color:var(--ink);font-weight:600}
+.stile .go{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.stile .go svg{width:12px;height:12px}
+.simw{position:fixed;right:18px;bottom:18px;z-index:9;text-align:right}
+.simt{background:#fff;color:var(--ink);border-radius:40px;padding:10px 16px;font-size:12.5px;font-weight:600;box-shadow:0 0 0 1px var(--line),0 10px 26px -10px #1c1b2240;display:inline-flex;align-items:center;gap:8px}
+.simt svg{width:10px;height:10px;transition:transform .2s}
+.simt.open svg{transform:rotate(180deg)}
+.sim{display:none;margin-bottom:8px;background:#fff;border-radius:20px;padding:10px;width:240px;text-align:left;box-shadow:0 0 0 1px var(--line),0 18px 40px -16px #1c1b2240}
+.sim.open{display:block}
+.sim p{color:var(--soft);font-size:11px;margin:2px 4px 8px;line-height:1.4}
+.sim .opts{display:flex;flex-direction:column;gap:3px}
+.sim .opts button{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:8px 10px;border-radius:12px;text-align:left}
+.sim .opts button:hover{background:#f6f5fa}
+.sim .opts button.on{background:var(--lav)}
+.sim .opts b{font-size:12.5px;font-weight:600}
+.sim .opts i{font-style:normal;font-size:11px;color:var(--soft)}
+main.wrap{padding-bottom:28px}
+.chip{display:inline-block;font-size:13px;font-weight:600;background:#fff;box-shadow:0 0 0 1px var(--line);padding:6px 14px;border-radius:40px}
+.below .pill{font-size:14px;padding:11px 20px}
+.pill.out{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}}
+.below{display:flex;flex-direction:column;gap:88px;margin-top:84px}
+.below[hidden]{display:none}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.sh p{color:var(--soft);font-size:15.5px;margin-top:8px;max-width:52ch}
+.link{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.seg{display:inline-flex;gap:4px;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:60px;padding:5px;flex-wrap:wrap}
+.seg button{padding:9px 18px;border-radius:60px;font-size:14px;font-weight:600;color:var(--soft)}
+.seg button.on{background:var(--ink);color:#fff}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.cmp.two{max-width:820px}
+.cp{--t:var(--lav);background:#fff;border-radius:28px;padding:8px 8px 24px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.cp.rec{box-shadow:0 0 0 2px var(--ink)}
+.cp .cph{background:var(--t);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;margin-bottom:18px}
+.cp .pr,.cp>.pill,.cp ul{margin-left:18px;margin-right:18px}
+.cp .bdg{align-self:flex-start;font-size:11.5px;font-weight:600;background:var(--ink);color:#fff;padding:3px 11px;border-radius:30px;margin-bottom:10px}
+.cp .bdg.ghost{visibility:hidden}
+.cp h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.cp .ds{font-size:13.5px;color:var(--soft);margin-top:4px;min-height:40px}
+.cp .pr{font-size:13px;color:var(--soft)}
+.cp .pr strong{font-size:36px;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.cp .pr em{display:block;font-style:normal;font-size:12.5px;margin-top:2px}
+.cp>.pill{width:auto;margin-top:18px;margin-bottom:20px}
+.cp ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.cp li{display:flex;gap:10px;align-items:flex-start}
+.cp li svg{flex:none;margin-top:4px}
+.cp li.no{color:var(--soft)}
+.cmpn{font-size:12.5px;color:var(--soft);margin-top:16px}
+.dsec{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center;background:var(--sky);border-radius:36px;padding:48px}
+.dsec h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.dsec .from{font-size:15px;color:var(--soft)}
+.dsec .from strong{font-size:40px;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.dsec .ext{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+.dsec .ext span{background:#fff;border-radius:30px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:#fff;border-radius:22px;padding:20px}
+.facts b{display:block;font-size:22px;font-weight:600;letter-spacing:-.025em}
+.facts span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+.tech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tc{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:24px;padding:20px;text-align:left;box-shadow:0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.tc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 16px 30px -18px #6b5ce766}
+.tc .mono{width:46px;height:46px;border-radius:14px;background:var(--t);display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em}
+.tc b{font-size:16px;font-weight:600}
+.tc span{font-size:13.5px;color:var(--soft);margin-top:-6px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.trust div{background:var(--t);border-radius:28px;padding:28px 24px}
+.trust b{display:block;font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.trust span{display:block;font-size:14px;color:var(--soft);margin-top:8px}
+.help{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center;background:var(--mint);border-radius:36px;padding:48px}
+.help h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.help p{color:var(--soft);font-size:16px;max-width:48ch}
+.help .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.help svg{display:block;width:100%;max-width:300px;height:auto;margin-left:auto}
+footer{margin-top:96px;background:#fff;border-top:1px solid var(--line);padding:56px 0 28px}
+.fcols{display:grid;grid-template-columns:1.2fr repeat(4,minmax(0,1fr));gap:28px}
+.fcols p{font-size:14px;color:var(--soft);margin-top:14px;max-width:30ch}
+.fcols h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.fcols ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--soft)}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:13px;color:var(--soft)}
+.simw{position:fixed;right:18px;bottom:18px;z-index:9;text-align:right}
+.simt{background:#fff;color:var(--ink);border-radius:40px;padding:10px 16px;font-size:12.5px;font-weight:600;box-shadow:0 0 0 1px var(--line),0 10px 26px -10px #1c1b2240;display:inline-flex;align-items:center;gap:8px}
+.simt svg{width:10px;height:10px;transition:transform .2s}
+.simt.open svg{transform:rotate(180deg)}
+.sim{display:none;margin-bottom:8px;background:#fff;border-radius:20px;padding:10px;width:240px;text-align:left;box-shadow:0 0 0 1px var(--line),0 18px 40px -16px #1c1b2240}
+.sim.open{display:block}
+.sim p{color:var(--soft);font-size:11px;margin:2px 4px 8px;line-height:1.4}
+.sim .opts{display:flex;flex-direction:column;gap:3px}
+.sim .opts button{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:8px 10px;border-radius:12px;text-align:left}
+.sim .opts button:hover{background:#f6f5fa}
+.sim .opts button.on{background:var(--lav)}
+.sim .opts b{font-size:12.5px;font-weight:600}
+.sim .opts i{font-style:normal;font-size:11px;color:var(--soft)}
+@media(max-width:1000px){#idv .acc{grid-template-columns:1fr;gap:26px}#idv h1{max-width:none}.sec{grid-template-columns:1fr}.dsec,.help{grid-template-columns:1fr;padding:32px}.help svg{margin:0;max-width:220px}.tech,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}nav ul{display:none}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.spot{padding:16px;border-radius:24px}.spot .top{flex-direction:column;align-items:flex-start}.spot .art{width:96px}.secblk{padding:14px}.sim{width:min(80vw,240px)}.below{gap:64px;margin-top:56px}.dsec,.help{padding:24px;border-radius:28px}.facts{grid-template-columns:1fr}.facts div{padding:16px 18px}.facts b{font-size:19px}.tech{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.trust div{padding:20px 18px}.trust b{font-size:26px}.seg button{padding:8px 13px;font-size:13px}.stage{padding:20px;border-radius:28px}.ptabs div{display:flex;width:100%;gap:2px;padding:4px;overflow-x:auto;scrollbar-width:none}.ptabs div::-webkit-scrollbar{display:none}.ptabs button{flex:none;padding:8px 12px;font-size:12.5px}.ptabs .l{display:none}.ptabs .s{display:inline}
+h1{margin:20px 0 8px}.lead{font-size:15px;margin-bottom:20px}.tile{padding:8px 8px 16px;border-radius:22px}.tile b{font-size:16px;padding:0 6px}.tile span.s{padding:3px 6px 0;font-size:12.5px}.stp{padding:18px}.dl{grid-template-columns:1fr}.dbar{padding-left:18px}.dbar button{padding:12px 16px;font-size:13px}.ask label{display:none}}
+@media(max-width:600px){.askl{font-size:15px;margin:24px auto 8px}}
+.chs .cg{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--soft);margin:4px 2px -2px}.chs .cg:not(:first-child){margin-top:10px}
+/* Tarjetas del bloque principal con color más intenso; el resto de la página queda como en el original */
+.pc,.tile,.stile,.spot{--lav:#d3c6ff;--mint:#a8e9cb;--peach:#ffc5ae;--sky:#b0d4ff;--butter:#ffe38e}
+.pc .s,.tile span.s,.stile .tx>span,.spot p.x{color:#1c1b22c2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="logo">donweb</span><ul><li>Hosting</li><li>Cloud y GPU</li><li>Dominios y SSL</li><li>Email</li><li>Sitios con IA</li><li>Recursos</li></ul><span class="r">Mi cuenta</span></div></nav>
+
+<main class="wrap">
+<form class="dbar" id="dbar"><input id="dn" placeholder="Escribe el dominio que deseas" aria-label="Dominio" autocomplete="off"><button>Buscar dominio</button></form>
+<section class="stage" id="stage">
+<div id="anon" class="pick">
+<div id="pick"><h1>¿Qué proyecto tienes en mente?</h1><p class="lead">Selecciona una opción y te ayudamos a encontrar lo que necesitas:</p><div class="pgrid" id="pgrid"></div></div>
+<div class="ptabs"><div id="ptabs" role="tablist" aria-label="Perfil"></div></div>
+<h1 id="qh">¿Qué necesitas para tu proyecto?</h1>
+<p class="lead">Elige una opción y te ayudamos a hacerla realidad.</p>
+<div class="shelf" id="shelf"></div>
+<div id="steps"></div>
+<label class="askl" for="q">¿No lo encuentras? Cuéntanos qué necesitas.</label>
+<form class="ask" id="f"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#8f80f7"/></svg><input id="q" autocomplete="off"><button>Enviar</button></form>
+</div>
+<div id="idv"><div class="acc"><div><h1 id="headline"></h1><p class="sub" id="sub"></p></div><div class="spot" id="spot"></div></div><div class="secblk"><div class="bh"><h2>También puede interesar</h2></div><div class="sec" id="sec"></div></div></div>
+</section>
+<div class="below" id="below"></div>
+</main>
+<footer><div class="wrap">
+<div class="fcols">
+<div><span class="logo">donweb</span><p>Soluciones de hosting y dominios para Latinoamérica.</p></div>
+<div><h4>Servicios</h4><ul><li>Dominios</li><li>Correo profesional</li><li>Certificados SSL</li><li>SitioSimple</li><li>Web Hosting</li><li>WordPress Hosting</li><li>Email Marketing</li></ul></div>
+<div><h4>Cloud</h4><ul><li>Cloud Servers</li><li>Docker Hosting</li><li>Node.js Hosting</li><li>n8n Hosting</li><li>Servidores Dedicados</li><li>Servidores GPU para IA</li></ul></div>
+<div><h4>La compañía</h4><ul><li>Sobre DonWeb</li><li>Trabajar en DonWeb</li><li>Certificaciones IRAM</li><li>Política de privacidad</li><li>Términos y condiciones</li><li>Contacto</li></ul></div>
+<div><h4>Recursos y ayuda</h4><ul><li>Soporte</li><li>Estado de los servicios</li><li>Tutoriales y guías</li><li>Formas de pago</li><li>Botón de arrepentimiento</li><li>Blog DonWeb</li></ul></div>
+</div>
+<div class="fbot"><span>© DonWeb</span><span>Precios en pesos argentinos, IVA incluido.</span></div>
+</div></footer>
+<div class="simw">
+<div class="sim" id="sim"><p>Simular cuenta (datos reales de la base activa)</p><div class="opts" id="opts"></div><a href="arquitectura-personalizacion.html" style="display:block;margin:8px 4px 2px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--vio)">Ver arquitectura de la personalización →</a></div>
+<button class="simt" id="simt" type="button">Simular cuenta<svg viewBox="0 0 12 8" width="10" height="7"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>{
+const sh='<ellipse cx="80" cy="113" rx="42" ry="6" fill="#6a5ae0" opacity=".09"/>';
+const ok=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><path d="M${x-5.5} ${y}l3.8 3.8 7.2-7.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ART={
+ssl:`${sh}<path d="M80 18l34 12v26c0 25-15 41-34 50-19-9-34-25-34-50V30z" fill="#fff"/><path d="M80 28l25 9v20c0 18-11 30-25 37-14-7-25-19-25-37V37z" fill="#ffd77a"/><path d="M73 57v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1c1b22" stroke-width="4"/><rect x="68" y="56" width="24" height="20" rx="5" fill="#1c1b22"/><circle cx="80" cy="66" r="3" fill="#ffd77a"/>`,
+emktai:`<ellipse cx="83" cy="113" rx="42" ry="6" fill="#6a5ae0" opacity=".09"/><rect x="21" y="36" width="80" height="58" rx="14" fill="#fff"/><path d="M28 45l33 22 33-22" fill="none" stroke="#ffb84d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M133 49Q134.2 64.8 150 66Q134.2 67.2 133 83Q131.8 67.2 116 66Q131.8 64.8 133 49Z" fill="#8f80f7"/><path d="M116 36.5Q116.7 45.3 125.5 46Q116.7 46.7 116 55.5Q115.3 46.7 106.5 46Q115.3 45.3 116 36.5Z" fill="#ffc94d"/><path d="M116 79Q116.4 84.6 122 85Q116.4 85.4 116 91Q115.6 85.4 110 85Q115.6 84.6 116 79Z" fill="#ff9c7a"/>`,
+mailbolt:`${sh}<rect x="34" y="36" width="92" height="66" rx="16" fill="#fff"/><path d="M42 46l38 26 38-26" fill="none" stroke="#4fc994" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="38" r="15" fill="#8f80f7"/><path d="M122 28l-8 12h6l-2 9 8-12h-6z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`,
+emkt:`${sh}<rect x="26" y="34" width="80" height="58" rx="14" fill="#fff"/><path d="M33 43l33 22 33-22" fill="none" stroke="#ffb84d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="72" width="9" height="26" rx="4.5" fill="#8f80f7"/><rect x="124" y="58" width="9" height="40" rx="4.5" fill="#ff9c7a"/><rect x="136" y="42" width="9" height="56" rx="4.5" fill="#4fc994"/>`,
+siteshop:`${sh}<rect x="22" y="16" width="100" height="78" rx="16" fill="#fff"/><path d="M22 32a16 16 0 0 1 16-16h68a16 16 0 0 1 16 16v4H22z" fill="#d9cfff"/><circle cx="36" cy="26" r="2.6" fill="#fff"/><circle cx="44" cy="26" r="2.6" fill="#fff"/><rect x="34" y="46" width="40" height="8" rx="4" fill="#1c1b22"/><rect x="34" y="59" width="58" height="5" rx="2.5" fill="#ecebf2"/><rect x="34" y="68" width="46" height="5" rx="2.5" fill="#ecebf2"/><rect x="34" y="79" width="30" height="9" rx="4.5" fill="#8f80f7"/><g transform="translate(78 49) scale(.55)"><path d="M46 44h68l6 60H40z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M64 46c0-11 7-19 16-19s16 8 16 19" fill="none" stroke="#1c1b22" stroke-width="5" stroke-linecap="round"/><path d="M46 44h68l6 60H40z" fill="#ffb08f"/><path d="M114 44l6 60h-12z" fill="#ff9c7a"/><rect x="62" y="70" width="36" height="15" rx="7.5" fill="#fff"/><text x="80" y="81.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="#f0805a">$</text></g>`,
+shop:`${sh}<path d="M64 46c0-11 7-19 16-19s16 8 16 19" fill="none" stroke="#1c1b22" stroke-width="5" stroke-linecap="round"/><path d="M46 44h68l6 60H40z" fill="#ffb08f"/><path d="M114 44l6 60h-12z" fill="#ff9c7a"/><circle cx="66" cy="58" r="3" fill="#1c1b22"/><circle cx="94" cy="58" r="3" fill="#1c1b22"/><rect x="62" y="74" width="36" height="15" rx="7.5" fill="#fff"/><text x="80" y="85.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="#f0805a">$</text>`,
+web:`${sh}<rect x="30" y="22" width="100" height="80" rx="16" fill="#fff"/><path d="M30 38a16 16 0 0 1 16-16h68a16 16 0 0 1 16 16v4H30z" fill="#d9cfff"/><circle cx="44" cy="32" r="2.6" fill="#fff"/><circle cx="52" cy="32" r="2.6" fill="#fff"/><rect x="42" y="52" width="40" height="8" rx="4" fill="#1c1b22"/><rect x="42" y="65" width="58" height="5" rx="2.5" fill="#ecebf2"/><rect x="42" y="74" width="46" height="5" rx="2.5" fill="#ecebf2"/><rect x="42" y="85" width="30" height="10" rx="5" fill="#8f80f7"/><path d="M114 48l3.2 7.3 7.3 3.2-7.3 3.2-3.2 7.3-3.2-7.3-7.3-3.2 7.3-3.2z" fill="#ffc94d"/>`,
+webh:`${sh}<rect x="44" y="22" width="72" height="86" rx="18" fill="#fff"/>${[36,56,76].map(y=>`<rect x="54" y="${y}" width="52" height="14" rx="7" fill="#ffe1d3"/><circle cx="62" cy="${y+7}" r="3" fill="#4fc994"/><rect x="70" y="${y+5}" width="28" height="4" rx="2" fill="#ffc2a8"/>`).join('')}${ok(118,30,'#ff9c7a')}`,
+wp:`${sh}<circle cx="80" cy="62" r="38" fill="#9ccbff"/><circle cx="80" cy="62" r="29" fill="none" stroke="#fff" stroke-width="3"/><text x="80" y="76" font-family="Georgia,serif" font-weight="700" font-size="38" text-anchor="middle" fill="#fff">W</text>${ok(112,32,'#4fc994')}`,
+mail:`${sh}<rect x="34" y="36" width="92" height="66" rx="16" fill="#fff"/><path d="M42 46l38 26 38-26" fill="none" stroke="#8f80f7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="38" r="14" fill="#ff9c7a"/><text x="120" y="43.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#fff">@</text>`,
+node:`${sh}<rect x="32" y="30" width="96" height="72" rx="16" fill="#2b2a35"/><circle cx="46" cy="42" r="2.6" fill="#ff9c7a"/><circle cx="54" cy="42" r="2.6" fill="#ffc94d"/><circle cx="62" cy="42" r="2.6" fill="#4fc994"/><path d="M46 60l10 7-10 7" fill="none" stroke="#7fe0b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="70" width="22" height="4" rx="2" fill="#fff"/><rect x="46" y="84" width="50" height="4" rx="2" fill="#ffffff40"/>`,
+docker:`${sh}<path d="M80 26l36 20v40L80 106 44 86V46z" fill="#b9adff"/><path d="M80 26l36 20-36 20-36-20z" fill="#e2dbff"/><path d="M80 66v40l36-20V46z" fill="#8f80f7"/><circle cx="80" cy="46" r="6" fill="#ff9c7a"/>`,
+n8n:`${sh}<path d="M50 66h24l12-20h22M86 66l12 20h12" fill="none" stroke="#c9c6da" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="66" r="12" fill="#ff9c7a"/><circle cx="80" cy="66" r="10" fill="#8f80f7"/><circle cx="112" cy="46" r="10" fill="#9ccbff"/><circle cx="114" cy="86" r="10" fill="#4fc994"/>`,
+cloud:`${sh}${[30,56,82].map(y=>`<rect x="40" y="${y}" width="80" height="22" rx="11" fill="${y===56?'#b9adff':'#d9cfff'}"/><circle cx="53" cy="${y+11}" r="3.2" fill="#4fc994"/><rect x="64" y="${y+9}" width="40" height="4" rx="2" fill="#fff" opacity=".8"/>`).join('')}`,
+gpu:`${sh}${[50,64,78,92].map(v=>`<rect x="${v-2}" y="24" width="4" height="10" rx="2" fill="#c9c6da"/><rect x="${v-2}" y="92" width="4" height="10" rx="2" fill="#c9c6da"/>`).join('')}${[48,62,76].map(v=>`<rect x="30" y="${v}" width="10" height="4" rx="2" fill="#c9c6da"/><rect x="120" y="${v}" width="10" height="4" rx="2" fill="#c9c6da"/>`).join('')}<rect x="40" y="34" width="80" height="58" rx="16" fill="#d9cfff"/><rect x="56" y="46" width="48" height="34" rx="10" fill="#8f80f7"/><text x="80" y="68" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#fff">GPU</text>`,
+resell:`${sh}<rect x="58" y="28" width="62" height="44" rx="12" fill="#9ccbff"/><rect x="48" y="42" width="62" height="44" rx="12" fill="#ffc2a8"/><rect x="38" y="56" width="62" height="46" rx="12" fill="#fff"/><rect x="48" y="66" width="22" height="6" rx="3" fill="#8f80f7"/><rect x="48" y="78" width="40" height="4" rx="2" fill="#ecebf2"/><rect x="48" y="86" width="30" height="4" rx="2" fill="#ecebf2"/>`,
+ded:`${sh}<rect x="50" y="16" width="60" height="94" rx="16" fill="#fff"/>${[28,47,66,85].map(y=>`<rect x="60" y="${y}" width="40" height="13" rx="6.5" fill="#e2dbff"/><circle cx="67" cy="${y+6.5}" r="2.6" fill="#4fc994"/><rect x="74" y="${y+5}" width="20" height="3" rx="1.5" fill="#b9adff"/>`).join('')}<circle cx="114" cy="26" r="12" fill="#ffc94d"/>`,
+custom:`${sh}<rect x="38" y="74" width="38" height="30" rx="10" fill="#9ccbff"/><rect x="80" y="74" width="42" height="30" rx="10" fill="#4fc994" opacity=".75"/><rect x="50" y="40" width="58" height="30" rx="10" fill="#ff9c7a"/><rect x="70" y="16" width="26" height="20" rx="8" fill="#8f80f7"/>`,
+domain:`${sh}<circle cx="80" cy="64" r="40" fill="#9ccbff"/><path d="M40 64h80M80 24c12 11 12 69 0 80M80 24c-12 11-12 69 0 80" fill="none" stroke="#fff" stroke-width="2.4"/>`};
+const SPK=(x,y)=>{const st=(cx,cy,r,c)=>{const q=+(r*.07).toFixed(1);return `<path d="M${cx} ${cy-r}Q${cx+q} ${cy-q} ${cx+r} ${cy}Q${cx+q} ${cy+q} ${cx} ${cy+r}Q${cx-q} ${cy+q} ${cx-r} ${cy}Q${cx-q} ${cy-q} ${cx} ${cy-r}Z" fill="${c}"/>`};return st(x,y,10,'#8f80f7')+st(x-11,y-12,5.5,'#ffc94d')+st(x-10,y+13,3.5,'#ff9c7a')};
+ART.siteshop_ai=ART.siteshop+SPK(146,24);ART.node_ai=ART.node+SPK(146,24);ART.ded_ai=ART.ded+SPK(146,24);
+const art=(k,lbl)=>`<svg viewBox="0 0 160 124" width="160" height="124" role="img" aria-label="${lbl}">${ART[k]}</svg>`;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TC=['var(--lav)','var(--peach)','var(--sky)','var(--mint)'];
+const U=x=>'https://donweb.com/es-ar/'+x;
+const L=(n,d,u,m)=>({n,d,u:U(u),m});
+const INT=[[
+ {id:'site',n:'Un sitio con IA',s:'SitioSimple arma tu página en minutos.',a:'web',bg:'var(--lav)',q:'¿Cómo lo quieres?',o:[
+  L('Lo creo yo con IA','Diseño, textos e imágenes listos en minutos.','crear-pagina-web'),
+  L('Con tienda incluida','Página y tienda con IA, sin comisión por ventas.','crear-tienda-online')]},
+ {id:'wp',n:'Un sitio WordPress',s:'Temas, plugins y velocidad LiteSpeed.',a:'wp',bg:'var(--sky)',q:'¿Qué necesitas?',o:[
+  L('WordPress Hosting','WordPress preinstalado, rápido y seguro.','wordpress-hosting'),
+  L('Traer mi WordPress','Migración gratis desde cPanel.','cpanel-a-donweb')]},
+ {id:'shop',n:'Una tienda online',s:'Vende online y cobra fácil.',a:'shop',bg:'var(--peach)',q:'¿Con qué herramienta?',o:[
+  L('Tienda con IA','SitioSimple con catálogo, pagos y envíos.','crear-tienda-online'),
+  L('WooCommerce','WordPress optimizado para vender.','hosting-woocommerce')]},
+ {id:'mail',n:'Dominio y correo',s:'Tu nombre en internet y correo con tu marca.',a:'domain',bg:'var(--mint)',q:'¿Qué necesitas?',o:[
+  L('Registrar un dominio','.com.ar, .com y muchos más.','registro-de-dominios'),
+  L('Transferir un dominio','Traer a DonWeb uno que ya existe.','transferencia-dominios'),
+  L('Correo profesional','Casillas con tu dominio y webmail propio.','email-profesional')]}
+],[
+ {id:'app',n:'Servidor para mi app',s:'Publica tu app: Node.js, Laravel, Python, Docker o tu stack favorito.',a:'node',bg:'var(--mint)',q:'¿Con qué tecnología?',o:[
+  L('Node.js','Node, NPM, PM2, Nginx y Certbot.','cloud-nodejs-hosting','JS'),L('Laravel','PHP, MariaDB, Composer y Nginx.','cloud-laravel-hosting','La'),L('Docker','Docker y Compose listos.','cloud-docker-hosting','Dk'),L('.NET','Framework, Core y MS SQL, con IIS.','windows-hosting','.N'),
+  {x:1,n:'Despliega tu app con IA, en minutos',d:'Conecta tu repositorio y la IA prepara el servidor, instala lo necesario y la pone online. Sin configurar nada a mano.',u:U('cloud-server-con-despliegue-ia'),c:'Probar ahora'}]},
+ {id:'ready',c4:1,n:'Stack, panel o app lista',s:'n8n, Supabase, Coolify, Odoo, cPanel y más, con un clic, listos en minutos.',a:'n8n',bg:'var(--peach)',q:'¿Qué quieres instalar?',o:[
+  'Apps',L('n8n','Automatizar tareas e integrar IA.','cloud-n8n-hosting','n8'),L('OpenClaw','Agentes de IA activos 24/7.','cloud-openclaw-hosting','OC'),L('Odoo','ERP open source listo para usar.','cloud-odoo-hosting','Od'),L('Moodle','Plataforma educativa.','cloud-moodle-hosting','Mo'),L('Directus','Apps y APIs sin código.','cloud-directus-hosting','Di'),L('Strapi','CMS headless.','cloud-strapi-hosting','St'),L('Ghost','Blog y newsletter.','cloud-ghost-hosting','Gh'),
+  'Bases de datos y backends',L('Supabase','Base de datos, auth y APIs.','cloud-supabase-hosting','Sb'),L('MongoDB','Base de datos MongoDB en Cloud.','cloud-mongodb-hosting','Mg'),L('Appwrite','Backend para apps web y mobile.','cloud-appwrite-hosting','Aw'),
+  'Paneles',L('cPanel','El panel líder, con WHM.','cloud-cpanel-hosting','cP'),L('Coolify','Despliegues desde Git.','cloud-coolify-hosting','Co'),L('CloudPanel','Sitios y apps, muy eficiente.','cloud-cloudpanel-hosting','CP'),L('CyberPanel','Con OpenLiteSpeed.','cloud-cyberpanel-hosting','Cy'),L('EasyPanel','Apps en contenedores.','cloud-easypanel-hosting','EP')]},
+ {id:'api',n:'Email y WhatsApp por API',s:'Confirmaciones y avisos desde tu app, con EnvíaloSimple.',a:'mailbolt',bg:'var(--sky)',q:'¿Qué necesitas enviar?',o:[
+  L('Email transaccional','Envíos por API o SMTP relay, con EnvíaloSimple.','email-transaccional')]},
+ {id:'gpu',n:'Servidor con GPU para IA',s:'Bare metal para entrenar y correr tus modelos.',a:'gpu',bg:'var(--lav)',q:'¿Para qué lo necesitas?',o:[
+  L('Entrenar modelos','Fine-tuning y entrenamiento con GPU dedicada.','servidores-dedicados-gpu'),L('Correr modelos de lenguaje','Inferencia privada de LLM en tu servidor.','servidores-dedicados-gpu'),L('Agentes de IA','Automatizaciones y agentes con GPU propia.','servidores-dedicados-gpu')]}
+],[
+ {id:'cloud',n:'Cloud Servers',s:'Recursos a medida y escalables.',a:'cloud',bg:'var(--sky)',q:'¿Cómo lo quieres?',o:[
+  L('Cloud Server','CPU, RAM y disco a medida, ampliables.','hosting-cloud-servers-vps'),
+  L('Cloud con despliegue IA','La IA prepara el servidor y la app.','cloud-server-con-despliegue-ia')]},
+ {id:'heavy',n:'Dedicados y Bare Metal',s:'Potencia exclusiva para producción.',a:'ded',bg:'var(--butter)',q:'¿Qué tipo de servidor?',o:[
+  L('Servidores dedicados','Bare metal para cargas críticas.','servidores-dedicados'),
+  L('Dedicados con Proxmox','Virtualización propia sobre dedicado.','servidores-dedicados-proxmox')]},
+ {id:'ai',n:'Proyectos con IA (GPU)',s:'Entrenar y correr modelos propios.',a:'gpu',bg:'var(--lav)',q:'¿Qué necesitas?',o:[
+  L('Servidores con GPU','Para entrenar y correr modelos.','servidores-dedicados-gpu'),L('Agentes de IA','OpenClaw listo para usar.','cloud-openclaw-hosting'),L('Despliegue con IA','Apps online con ayuda de la IA.','cloud-server-con-despliegue-ia')]},
+ {id:'custom',n:'Infraestructura a medida',s:'Arquitectura junto al equipo técnico.',a:'custom',bg:'var(--peach)',q:'¿Por dónde empezar?',o:[
+  L('Diseño de arquitectura','Un plan a medida, junto a nuestros especialistas.','infraestructura-a-medida'),L('Arma tu propio cloud','Virtualización propia con Proxmox sobre dedicado.','servidores-dedicados-proxmox')]}
+],[
+ {id:'ag-emkt',n:'Email marketing',s:'Campañas y envíos para tus clientes.',a:'emkt',bg:'var(--butter)',q:'¿Qué tipo de envío?',o:[
+  L('Campañas y newsletters','Email marketing con EnvíaloSimple.','email-marketing'),
+  L('Avisos automáticos','Email transaccional para webs y apps.','email-transaccional')]},
+ {id:'ag-sites',n:'Sitios y tiendas',s:'Para tus clientes, con tu marca.',a:'resell',bg:'var(--lav)',q:'¿Cómo los quieres armar?',o:[
+  L('Con IA, para revender','SitioSimple con tu marca para tus clientes.','revende-sitios-web'),
+  L('Con WordPress','Hosting WordPress para cada cliente.','wordpress-hosting')]},
+ {id:'ag-host',n:'Hosting',s:'Cloud con marca propia para tus clientes.',a:'webh',bg:'var(--sky)',q:'¿Qué necesitas?',o:[
+  L('Hosting con marca propia','Cloud para agencias y revendedores.','cloud-hosting-para-revendedores-agencias'),
+  L('Traer sitios de clientes','Migración gratis desde cPanel.','cpanel-a-donweb')]},
+ {id:'ag-ssl',n:'SSL',s:'Certificados para los sitios de tus clientes.',a:'ssl',bg:'var(--mint)',q:'¿Cuántos necesitas?',o:[
+  L('Para un sitio','Certificado SSL individual, listo en minutos.','certificados-ssl'),
+  L('En cantidad, para revender','Precios por volumen para tus clientes.','certificados-ssl-revendedores')]}
+]];
+const TABS=[['Emprendedores','Emprendedores',['var(--lav)','var(--peach)']],['Desarrolladores','Desarrolladores',['var(--sky)','var(--mint)']],['Empresas','Empresas',['var(--butter)','var(--peach)']],['Agencias','Agencias',['var(--peach)','var(--mint)']]];
+const stage=$('#stage'),steps=$('#steps'),q=$('#q');
+let tab=0,cur='';
+const go='<i class="go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+const shelf=()=>{$('#shelf').style.setProperty('--n',INT[tab].length);$('#shelf').innerHTML=INT[tab].map((it,i)=>`<button class="tile${it.id===cur?' on':''}" type="button" data-k="${it.id}" style="--t:${it.bg};--i:${i}"><span class="ic">${art(it.a,it.n)}</span><b>${esc(it.n)}<svg class="ar" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span class="s">${esc(it.s)}</span></button>`).join('')};
+const below=$('#below');
+const ck='<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#e5f6ee"/><path d="M4 7.2l2 2 4-4.4" fill="none" stroke="#2f9e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const nk='<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#f1f0f5"/><path d="M4.5 7h5" stroke="#9a99a8" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const CMP={
+web:{n:'Página web y tienda',t:'var(--lav)',note:'Precios en pesos argentinos, IVA incluido.',pl:[
+ {n:'Página Web',d:'Ideal para que el negocio o proyecto tenga presencia online.',p:'3.800',f:['Constructor con IA','Editor arrastra y suelta','Dominio gratis','Cuentas de correo','Certificado SSL','Integración con redes sociales','Acompañamiento personalizado']},
+ {n:'Página Web + Tienda',d:'Para vender productos, sin comisión por ventas.',p:'3.900',rec:'Más elegido',f:['Todo lo de Página Web','Catálogo de productos','Métodos de pago','Métodos de envío']}]},
+webh:{n:'Web Hosting',t:'var(--peach)',yr:1,note:'Precios en pesos argentinos, IVA incluido. Valor mensual con pago anual.',pl:[
+ {n:'Personal',d:'Lo básico para empezar con presencia online.',p:'3.900',y:'46.800',f:['20 GB NVMe','Certificado SSL gratis','Backups semanales 5 GB'],x:['Sin dominio incluido','Sin cuentas de correo']},
+ {n:'Emprendedor',d:'Marca propia, dominio y correos en un solo lugar.',p:'4.400',y:'52.800',f:['40 GB NVMe','Certificado SSL gratis','Dominio gratis','10 cuentas de correo','Backups semanales 5 GB']},
+ {n:'Full+',d:'Más potencia y seguridad, con ayuda de la IA.',p:'4.900',y:'58.800',rec:'Recomendado',f:['100 GB NVMe','Certificado SSL gratis','Dominio gratis','50 cuentas de correo','Backups diarios 25 GB','Git integrado','Asistente IA para el sitio']}]},
+wp:{n:'WordPress',t:'var(--sky)',yr:1,note:'Precios en pesos argentinos, IVA incluido. Valor mensual con pago anual.',pl:[
+ {n:'Personal',d:'WordPress con la velocidad de un hosting profesional.',p:'4.900',y:'58.800',f:['20 GB NVMe','Aceleración LiteSpeed','WordPress preinstalado','Certificado SSL gratis','Backups semanales 5 GB'],x:['Sin dominio incluido','Sin cuentas de correo']},
+ {n:'Emprendedor',d:'Marca propia, dominio y correos en un solo lugar.',p:'5.400',y:'64.800',f:['40 GB NVMe','Aceleración LiteSpeed','Dominio gratis','10 cuentas de correo','Optimizado para WooCommerce']},
+ {n:'Full+',d:'Más potencia, con Stage y asistente IA.',p:'5.900',y:'70.800',rec:'Recomendado',f:['100 GB NVMe','Dominio gratis','50 cuentas de correo','Backups diarios 25 GB','WordPress Stage','Asistente IA para WordPress']}]},
+cloud:{n:'Cloud Server',t:'var(--mint)',note:'Precios en pesos argentinos, IVA incluido. También se puede armar a medida: CPU, RAM, storage y transferencia por separado.',pl:[
+ {n:'Para probar',d:'Configuración inicial para proyectos chicos.',p:'5.164',f:['1 vCPU','1 GB RAM','10 GB NVMe','1 TB de transferencia']},
+ {n:'Para producción',d:'Más memoria para apps en uso real.',p:'9.708',f:['2 vCPU','2 GB RAM','20 GB NVMe','1 TB de transferencia']},
+ {n:'Con más usuarios',d:'Más núcleos y RAM para más tráfico.',p:'15.673',f:['4 vCPU','8 GB RAM','30 GB NVMe','2 TB de transferencia']}]}};
+const CTABS=['web','webh','wp','cloud'];
+const TECH=[['n8n','n8','Automatiza tareas e integra IA en minutos.'],['OpenClaw','OC','Agentes de IA desplegados en forma segura.'],['Node.js','JS','Apps de Node.js sin complicaciones.'],['Laravel','La','Apps Laravel en un stack ultra eficiente.'],['Docker','Dk','Servicios con contenedores, en minutos.'],['Directus','Di','Aplicaciones y APIs sin escribir código.'],['Odoo','Od','El ERP open source más popular, listo para usar.'],['Moodle','Mo','Plataforma educativa con Moodle, hoy mismo.']];
+const TINT=['var(--peach)','var(--lav)','var(--mint)','var(--sky)','var(--butter)'];
+let tab_c='wp';
+const cmpCards=k=>{const c=CMP[k];return`<div class="cmp${c.pl.length<3?' two':''}">${c.pl.map((p,i)=>`<div class="cp${p.rec?' rec':''}" style="--t:${c.t};animation-delay:${i*60}ms"><div class="cph">${p.rec?`<span class="bdg">${p.rec}</span>`:`<span class="bdg ghost">${esc(c.n)}</span>`}<h3>${esc(p.n)}</h3><p class="ds">${esc(p.d)}</p></div><div class="pr"><strong>$${p.p}</strong> /mes${p.y?`<em>Pago anual: $${p.y}</em>`:''}</div><button class="pill${p.rec?'':' out'}">Lo quiero</button><ul>${p.f.map(f=>`<li>${ck}${esc(f)}</li>`).join('')}${(p.x||[]).map(f=>`<li class="no">${nk}${esc(f)}</li>`).join('')}</ul></div>`).join('')}</div><p class="cmpn">${c.note}</p>`};
+const SECS={
+plans:()=>`<section><div class="sh"><div><h2>Todo para tu negocio online</h2></div><div class="seg" id="seg" role="tablist">${CTABS.map(k=>`<button type="button" role="tab" data-t="${k}" class="${k===tab_c?'on':''}">${CMP[k].n}</button>`).join('')}</div></div><div id="cmpw">${cmpCards(tab_c)}</div></section>`,
+dom:()=>`<section class="dsec"><div><h2>Todos los dominios, al mejor precio</h2><p class="from">Desde <strong>$9.900</strong> /año</p><div class="ext"><span>.com a $19.900 /año</span><span>.com.ar</span><span>.ar</span><span>.site</span><span>y muchos más</span></div><button class="pill" data-go="dn">Buscar mi dominio</button></div><div class="facts"><div><b>+500.000</b><span>dominios registrados</span></div><div><b>ICANN</b><span>Única entidad registrante acreditada en Argentina</span></div><div><b>En minutos</b><span>activación del dominio pagando con tarjeta</span></div><div><b>Al instante</b><span>cambio de DNS, con parqueo y redirección gratis</span></div></div></section>`,
+tech:()=>`<section><div class="sh"><div><h2>Tecnología lista para usar</h2><p>Dominio y SSL en un clic, sobre Cloud escalable con uptime 99.9%.</p></div><button class="link" type="button">Ver todas las tecnologías</button></div><div class="tech">${TECH.map((t,i)=>`<button class="tc" type="button" style="--t:${TINT[i%5]}"><span class="mono">${t[1]}</span><b>${t[0]}</b><span>${t[2]}</span></button>`).join('')}</div></section>`,
+trust:()=>`<section><div class="sh"><div><h2>Miles de clientes, grandes relaciones</h2></div><button class="link" type="button">Ver reseñas</button></div><div class="trust"><div style="--t:var(--lav)"><b>4.6/5</b><span>Puntaje en Trustpilot</span></div><div style="--t:var(--peach)"><b>+20 años</b><span>de experiencia en hosting y dominios en Latinoamérica</span></div><div style="--t:var(--mint)"><b>Argentina</b><span>Servidores rápidos y seguros</span></div><div style="--t:var(--butter)"><b>24x7x365</b><span>Equipo experto, siempre en tu idioma</span></div></div></section>`,
+help:()=>`<section class="help"><div><h2>Somos expertos y estamos para ayudar</h2><p>El equipo está disponible 24x7x365, siempre en tu idioma, para cualquier servicio contratado.</p><div class="acts"><button class="pill">Hablar por chat</button><button class="pill out">Centro de ayuda</button></div></div><svg viewBox="0 0 300 220" width="300" height="220" role="img" aria-label="Conversación con soporte"><rect x="20" y="30" width="190" height="64" rx="24" fill="#fff"/><rect x="42" y="52" width="110" height="8" rx="4" fill="#1c1b22"/><rect x="42" y="68" width="74" height="6" rx="3" fill="#c9c6da"/><rect x="96" y="112" width="184" height="58" rx="24" fill="#8f80f7"/><rect x="118" y="132" width="120" height="7" rx="3.5" fill="#fff"/><rect x="118" y="146" width="80" height="6" rx="3" fill="#ffffffaa"/><circle cx="58" cy="168" r="22" fill="#ffc94d"/><circle cx="51" cy="164" r="2.6" fill="#1c1b22"/><circle cx="65" cy="164" r="2.6" fill="#1c1b22"/><path d="M50 174q8 6 16 0" fill="none" stroke="#1c1b22" stroke-width="2.4" stroke-linecap="round"/></svg></section>`};
+const ORD=[['plans','dom','trust','tech','help'],['tech','plans','trust','dom','help'],['trust','plans','tech','dom','help']],CMPT=['wp','cloud','cloud'];
+let belowOk=0;const renderBelow=()=>{if(belowOk)return;belowOk=1;tab_c=CMPT[0];below.innerHTML=ORD[0].map(k=>SECS[k]()).join('')};
+below.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab_c=t.dataset.t;$$('#seg button').forEach(b=>b.classList.toggle('on',b===t));$('#cmpw').innerHTML=cmpCards(tab_c);return}
+if(e.target.closest('[data-go]')){$('#dn').scrollIntoView({behavior:'smooth',block:'center'});$('#dn').focus()}});
+const QS=Array(4).fill('¿Qué necesitas para tu proyecto?');
+const setTab=i=>{tab=i;window._rt&&window._rt(i);$('#qh').textContent=QS[i];$$('#ptabs button').forEach(b=>{const j=+b.dataset.t;b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});{const d=$('#ptabs'),bt=d.querySelector(`[data-t="${i}"]`);if(bt&&d.scrollWidth>d.clientWidth)d.scrollLeft+=bt.getBoundingClientRect().left-d.getBoundingClientRect().left-(d.clientWidth-bt.offsetWidth)/2}stage.style.setProperty('--g1',TABS[i][2][0]);stage.style.setProperty('--g2',TABS[i][2][1]);shelf();renderBelow()};
+const closeSteps=()=>{steps.innerHTML='';cur='';$$('.tile').forEach(t=>t.classList.remove('on'))};
+const head=(lbl,qq)=>`<div class="sh"><div><h3>${esc(qq)}</h3></div><button class="x" type="button" data-close>Cerrar</button></div>`;
+const goLink=u=>{const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()};
+const step2=it=>{if(it.u){steps.innerHTML='';cur='';$$('.tile').forEach(t=>t.classList.remove('on'));return goLink(it.u)}cur=it.id;$$('.tile').forEach(t=>t.classList.toggle('on',t.dataset.k===it.id));
+steps.innerHTML=`<div class="stp" id="s2" style="--stbg:color-mix(in srgb,${it.bg} 50%,#fff)">${head(it.n,it.q)}<div class="chs${it.o.some(o=>o.x)?' wide':''}${it.c4?' c4':''}">${it.o.map((o,i)=>typeof o==='string'?`<p class="cg">${esc(o)}</p>`:o.x?`<a class="chx" href="${o.u}" target="_blank" rel="noopener"><span class="sp"><svg viewBox="0 0 44 44" width="36" height="36" aria-hidden="true"><path d="M27 12Q27.8 23.2 39 24Q27.8 24.8 27 36Q26.2 24.8 15 24Q26.2 23.2 27 12Z" fill="#b19dff"/><path d="M13 6.5Q13.5 12.5 19.5 13Q13.5 13.5 13 19.5Q12.5 13.5 6.5 13Q12.5 12.5 13 6.5Z" fill="#ffd23f"/><path d="M13 28.5Q13.3 32.7 17.5 33Q13.3 33.3 13 37.5Q12.7 33.3 8.5 33Q12.7 32.7 13 28.5Z" fill="#ff9a76"/></svg></span><span class="tx"><b>${esc(o.n)}</b><span>${esc(o.d)}</span></span><span class="pill">${esc(o.c)}</span></a>`:`<a class="ch" href="${o.u}" target="_blank" rel="noopener" style="--t:${TC[i%4]}">${o.m?`<span class="mono">${o.m}</span>`:''}<span><b>${esc(o.n)}</b><span class="d">${esc(o.d)}</span></span>${go}</a>`).join('')}</div></div>`;
+$('#s2').scrollIntoView({behavior:'smooth',block:'nearest'})};
+const open=(t,id)=>{setTab(t);step2(INT[t].find(x=>x.id===id))};
+const normDom=v=>v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('.')[0].normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9-]/g,'');
+const domains=n=>{closeSteps();steps.innerHTML=`<div class="stp" id="s2"><div class="sh"><div><h3>Estas opciones están libres</h3></div><button class="x" type="button" data-close>Cerrar</button></div><div class="dl">${[n+'.com.ar',n+'.com',n+'.ar',n+'.site'].map(d=>`<div><b>${esc(d)}</b><button class="pill" type="button">Lo quiero</button></div>`).join('')}</div></div>`;$('#s2').scrollIntoView({behavior:'smooth',block:'nearest'})};
+const read=t=>{const s=t.toLowerCase();
+if(/dominio|nombre/.test(s)){const n=(s.match(/para (mi |la |el |un |una )?([\p{L}\d]+)/u)||[])[2]||'miproyecto';return domains(normDom(n)||'miproyecto')}
+if(/n8n|odoo|moodle|directus|strapi|openclaw/.test(s))return open(1,'ready');
+if(/whatsapp|transaccional|smtp/.test(s))return open(1,'api');
+if(/cpanel|panel|coolify|supabase|mongo|appwrite/.test(s))return open(1,'ready');
+if(/gpu|modelo|llm|entrenar/.test(s))return open(1,'gpu');
+if(/servidor/.test(s)&&/mudar|migrar|pasar|traer/.test(s))return open(2,'cloud');
+if(/github|gitlab|bitbucket|repo|app|java|node|laravel|docker|\.net|python/.test(s))return open(1,'app');
+if(/gpu|\bia\b|modelo/.test(s))return open(2,'ai');
+if(/revend|agencia/.test(s))return open(3,'ag-host');
+if(/dedicad|bare metal/.test(s))return open(2,'heavy');
+if(/pasar|migrar|mudar|traer/.test(s))return open(0,'wp');
+if(/wordpress/.test(s)&&!/woocommerce|tienda/.test(s))return open(0,'wp');
+if(/tienda|vender|venta|woocommerce/.test(s))return open(0,'shop');
+if(/newsletter|campa[ñn]a|marketing|env[ií]o/.test(s))return open(3,'ag-emkt');
+if(/correo|mail|casilla/.test(s))return open(0,'mail');
+open(0,'site')};
+const P={
+webh:{n:'Web Hosting',d:'3.900',bg:'var(--peach)',x:'Tu sitio rápido, con SSL incluido.',pl:[['Personal','20 GB NVMe','3.900'],['Emprendedor','Dominio gratis','4.400'],['Full+','Git y asistente IA','4.900',1]]},
+web:{n:'SitioSimple',d:'3.800',bg:'var(--lav)',x:'Tu página o tienda, creada con IA.',pl:[['Página Web','Tu sitio con IA','3.800'],['Página Web + Tienda','Catálogo y pagos incluidos','3.900',1]]},
+wp:{n:'WordPress',d:'4.900',bg:'var(--sky)',x:'Rápido, con LiteSpeed y SSL.',pl:[['Personal','LiteSpeed y SSL','4.900'],['Emprendedor','Listo para WooCommerce','5.400'],['Full+','Stage y asistente IA','5.900',1]]},
+mail:{n:'Correo profesional',d:'1.300',bg:'var(--mint)',x:'Tu marca en cada correo, con webmail propio.',pl:[['1 cuenta','5 GB NVMe','1.300'],['5 cuentas','Para todo el equipo','2.100',1],['10 cuentas','Más espacio y contactos','2.700']]},
+node:{n:'Node.js',d:'5.164',bg:'var(--mint)',x:'Tu app online en segundos.'},
+docker:{n:'Docker',d:'9.708',bg:'var(--lav)',x:'Tus contenedores sobre Cloud Server.'},
+n8n:{n:'n8n',d:'9.241',bg:'var(--peach)',x:'Tus automatizaciones, en tu servidor.'},
+gpu:{n:'Servidores con GPU',bg:'var(--lav)',x:'Para entrenar y correr modelos de IA sobre Cloud Server.'},
+resell:{n:'Cloud para revendedores',bg:'var(--sky)',x:'Hosting con marca propia para revender.'},
+cloud:{n:'Cloud Server',d:'5.164',bg:'var(--peach)',x:'Más recursos para repartir carga cuando el dedicado lo necesite.'},
+cloudp:{n:'Cloud Server',d:'5.164',bg:'var(--lav)',art:'cloud',x:'Tu servidor con recursos a medida, listo para escalar.',pl:[['Para probar','1 vCPU y 1 GB RAM','5.164'],['Para producción','2 vCPU y 2 GB RAM','9.708',1],['Con más usuarios','4 vCPU y 8 GB RAM','15.673']]},
+emkt:{n:'Crear campañas de email',d:'15.100',bg:'var(--butter)',x:'Convierte tus correos en ingresos, con EnvíaloSimple.',u:'https://donweb.com/es-ar/email-marketing'},
+ssl:{n:'Certificados SSL',d:'2.090',bg:'var(--mint)',u:'https://donweb.com/es-ar/certificados-ssl'},
+etx:{n:'Correo transaccional',d:'11.500',bg:'var(--sky)',art:'mail',u:'https://donweb.com/es-ar/email-transaccional'},
+mig:{n:'Migrar a DonWeb',bg:'var(--mint)',art:'docker',note:'Migración gratis',u:'https://donweb.com/es-ar/cpanel-a-donweb'},
+custom:{n:'Infraestructura a medida',bg:'var(--butter)',x:'Diseño de arquitectura junto al equipo técnico, a partir de lo que ya está en producción.'}};
+const SEG={
+dom:{label:'Dominio, sin sitio',count:'58 mil cuentas',glow:['var(--lav)','var(--peach)'],
+ eyebrow:'Siguiente paso',headline:'Tu dominio necesita una web profesional',sub:'Crear una página o tienda con IA lleva minutos, no días.',
+ primary:{type:'product',key:'web',nobadge:1},secondary:['mail','wp','mig']},
+host:{label:'Hosting activo',count:'19 mil cuentas',glow:['var(--sky)','var(--mint)'],
+ eyebrow:'Todo en un solo lugar',headline:'Un dominio propio para tu hosting',sub:'Más confianza y un nombre fácil de recordar.',
+ primary:{type:'domain',x:'Facturación, DNS y soporte en la misma cuenta del hosting.'},secondary:['ssl','emkt','web']},
+domhost:{label:'Dominio + hosting',count:'17 mil cuentas',glow:['var(--mint)','var(--lav)'],
+ eyebrow:'Imagen profesional',headline:'Llega a más clientes con Email Marketing',sub:'Newsletters y promociones directo a la bandeja de entrada.',
+ primary:{type:'product',key:'emkt',name:'Crea campañas de email',nobadge:1},secondary:['ssl','web','cloud']},
+cloud:{label:'Cloud Server',count:'6 mil cuentas',glow:['var(--lav)','var(--sky)'],
+ eyebrow:'Para crecer',headline:'Tu app con nombre propio',sub:'Más confianza para tus usuarios y una dirección fácil de recordar.',
+ primary:{type:'domain',x:'Facturación, DNS y soporte en la misma cuenta del Cloud Server.'},secondary:['etx','ssl','emkt']},
+ded:{label:'Servidor dedicado',count:'425 cuentas',glow:['var(--butter)','var(--peach)'],
+ eyebrow:'A medida',headline:'Infraestructura a la medida, un paso más allá',sub:'El equipo de DonWeb diseña la arquitectura junto al equipo técnico.',
+ primary:{type:'product',key:'custom'},secondary:['gpu','resell','cloud']}};
+const chev='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="#1c1b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const plansI=o=>o.pl.map(c=>`<div class="plan${c[3]?' rec':''}"><i>${esc(c[1])}</i><b>${esc(c[0])}</b><em><strong>$${c[2]}</strong> /mes</em><button class="pill${c[3]?'':' out'}" type="button">Lo quiero</button></div>`).join('');
+const stile=k=>{const o=P[k],t=o.u?'a':'button',at=o.u?`href="${o.u}" target="_blank" rel="noopener"`:'type="button"';return`<${t} class="stile" ${at} style="--t:${o.bg}"><span class="ic">${art(o.art||k,o.n)}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.note?esc(o.note):o.d?`desde <strong>$${o.d}</strong> /mes`:'A tu medida'}</span></span><span class="go">${chev}</span></${t}>`};
+const domsN=n=>`<div class="dl">${[n+'.com.ar',n+'.com',n+'.ar',n+'.site'].map(d=>`<div><b>${esc(d)}</b><button class="pill" type="button">Lo quiero</button></div>`).join('')}</div>`;
+const anon=$('#anon'),idv=$('#idv'),spot=$('#spot'),sec=$('#sec');
+const shead=(k,lbl,badge,h,x)=>`<div class="top"><div class="art">${art(k,lbl)}</div><div>${badge?`<span class="badge">${badge}</span>`:''}<h3>${esc(h)}</h3><p class="x">${esc(x)}</p></div></div>`;
+const pop=()=>{spot.classList.remove('in');void spot.offsetWidth;spot.classList.add('in')};
+const showProduct=(k,ov={})=>{const o=P[k];spot.style.setProperty('--card',o.bg);
+const body=o.pl?`<div class="plans">${plansI(o)}</div>`:o.d?`<div class="pricebox"><p>Desde <strong>$${o.d}</strong> /mes, con IVA incluido.</p>${o.u?`<a class="pill" href="${o.u}" target="_blank" rel="noopener">Ver planes</a>`:'<button class="pill" type="button">Ver planes</button>'}</div>`:`<div class="talk"><div><b>Propuesta a medida</b><i>Se arma junto a un asesor, según lo que haga falta.</i></div><button class="pill" type="button">Hablar con un asesor</button></div>`;
+spot.innerHTML=shead(o.art||k,o.n,ov.nobadge?'':'Recomendado',ov.name||o.n,o.x)+body};
+let mode='anon';
+const render=id=>{mode=id;$$('#opts button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+if(id==='anon'||id==='anonB'){mode='anon';idv.classList.remove('on');anon.classList.remove('off','land');anon.classList.toggle('pick',id==='anonB');closeSteps();setTab(id==='anonB'?0:tab);return}
+const seg=SEG[id];anon.classList.add('off');idv.classList.add('on');closeSteps();
+$('#headline').textContent=seg.headline;$('#sub').textContent=seg.sub;
+stage.style.setProperty('--g1',seg.glow[0]);stage.style.setProperty('--g2',seg.glow[1]);
+if(seg.primary.type==='domain'){spot.style.setProperty('--card','var(--sky)');spot.innerHTML=`<div class="top"><div class="art">${art('domain','Dominio')}</div><div><h3>Registra tu dominio</h3><p class="x">${esc(seg.primary.x)}</p></div></div><div class="plans"><div class="plan"><b>Buscar un dominio</b><em>desde <strong>$9.900</strong> /año</em><a class="pill" href="https://donweb.com/es-ar/registro-de-dominios" target="_blank" rel="noopener">Registrar dominio</a></div><div class="plan"><b>Trae tu dominio</b><em>Si hoy está en otro proveedor.</em><a class="pill out" href="https://donweb.com/es-ar/transferencia-dominios" target="_blank" rel="noopener">Transferir dominio</a></div></div>`}
+else showProduct(seg.primary.key,seg.primary);
+pop();sec.innerHTML=seg.secondary.map(stile).join('');renderBelow()};
+$('#opts').innerHTML=[['anonB','Sin identificar','sin cookies'],...Object.keys(SEG).filter(k=>k!=='ded').map(k=>[k,SEG[k].label,SEG[k].count])].map(o=>`<button type="button" data-s="${o[0]}" class="${o[0]==='anonB'?'on':''}"><b>${esc(o[1])}</b><i>${esc(o[2])}</i></button>`).join('');
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)render(b.dataset.s)});
+$('#simt').addEventListener('click',()=>{$('#sim').classList.toggle('open');$('#simt').classList.toggle('open')});
+$('#ptabs').innerHTML=[0,1,3,2].map(i=>[TABS[i],i]).map(([t,i])=>`<button type="button" role="tab" data-t="${i}"><span class="l">${t[0]}</span><span class="s">${t[1]}</span></button>`).join('');
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeSteps();setTab(+b.dataset.t)});
+const PICK=[['Tener un sitio o tienda','Con IA o WordPress, dominio y correo, sin saber de tecnología.','siteshop_ai','var(--lav)',0],['Desplegar una aplicación','Sube tu código o elige una app lista para usar, con control total.','node_ai','var(--mint)',1],['Potenciar negocios','Email marketing, sitios, tiendas y hosting para revender.','emktai','var(--peach)',3],['Montar infraestructura','Cloud, dedicados, GPU e infra a medida con asesoramiento técnico.','ded_ai','var(--butter)',2]];
+$('#pgrid').innerHTML=PICK.map((p,i)=>`<button class="pc" type="button" data-t="${p[4]}" style="--t:${p[3]};--i:${i}"><span class="ic">${art(p[2],p[0])}</span><span class="tx"><span class="tg"><span class="tl">${TABS[p[4]][0]}</span><span class="tsh">${TABS[p[4]][1]}</span></span><span class="r"><b>${p[0]}<svg class="ar" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span><span class="s">${p[1]}</span></span></button>`).join('');
+const pickTab=i=>{const cards=[...$$('#pgrid .pc')].sort((a,b)=>a.dataset.t-b.dataset.t),from=cards.map(c=>c.getBoundingClientRect()),bg=cards.map(c=>getComputedStyle(c).backgroundColor);
+const heads=[$('#pick h1'),$('#pick .lead')].map(e=>{const r=e.getBoundingClientRect(),c=e.cloneNode(true);Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,zIndex:19,pointerEvents:'none'});document.body.appendChild(c);return c});
+anon.classList.remove('pick');anon.classList.add('land');setTab(i);clearTimeout(anon._t);anon._t=setTimeout(()=>anon.classList.remove('land'),1900);
+heads.forEach(c=>c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-36px)'}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>c.remove());
+const btns=[...$$('#ptabs button')].sort((a,b)=>a.dataset.t-b.dataset.t);btns.forEach(b=>b.style.visibility='hidden');
+btns.forEach((b,k)=>{const a=from[k],z=b.getBoundingClientRect(),cs=getComputedStyle(b),g=document.createElement('div'),inner=cards[k].cloneNode(true),lab=document.createElement('span');
+g.className='flyp';inner.className='pc flyc';Object.assign(inner.style,{width:a.width+'px',height:a.height+'px'});lab.className='flyl';lab.textContent=TABS[k][0];lab.style.fontSize=cs.fontSize;
+g.append(inner,lab);Object.assign(g.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:'30px',background:bg[k]});document.body.appendChild(g);
+const T=950,d=k*70,A={left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:'30px',background:bg[k]};
+g.animate([A,{...A,offset:.18,top:(a.top+8)+'px'},{left:z.left+'px',top:z.top+'px',width:z.width+'px',height:z.height+'px',borderRadius:'60px',background:cs.backgroundColor}],{duration:T,delay:d,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}).onfinish=()=>{b.style.visibility='';g.remove()};
+inner.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.8)'}],{duration:T*.45,delay:d+T*.12,easing:'ease-in',fill:'forwards'});
+lab.animate([{opacity:0,color:'#1c1b22'},{offset:.5,opacity:0,color:'#1c1b22'},{opacity:1,color:cs.color}],{duration:T,delay:d,fill:'forwards'})})};
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)pickTab(+b.dataset.t)});
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)step2(INT[tab].find(x=>x.id===b.dataset.k))});
+steps.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSteps()});
+
+$('#dbar').addEventListener('submit',e=>{e.preventDefault();const n=normDom($('#dn').value);if(!n){$('#dn').focus();return}if(mode==='anon'){anon.classList.remove('pick');return domains(n)}spot.style.setProperty('--card','var(--sky)');spot.innerHTML=shead('domain',n,'Disponible',n,'Estas opciones están libres.')+domsN(n);pop();stage.scrollIntoView({behavior:'smooth',block:'start'})});
+const TYPES=[
+['quiero vender mis productos online','necesito una página para mi negocio','quiero crear mi sitio con IA','tengo un WordPress y quiero migrarlo','quiero un correo con el nombre de mi empresa','no sé por dónde empezar con mi sitio','necesito un dominio para mi marca','quiero una tienda con mi propio dominio','mi sitio dice «no seguro» y necesito un SSL','necesito una web para mostrar mi portfolio'],
+['tengo una app en un repo de GitHub','quiero automatizar tareas con n8n','necesito un servidor para mi app en Node.js','quiero instalar Moodle para mis cursos','necesito una GPU para entrenar un modelo','quiero correr un modelo de IA en mi servidor','quiero migrar mi proyecto a DonWeb','quiero desplegar mi app con Docker','tengo un proyecto en Laravel, ¿dónde lo alojo?','hice una app con IA y quiero publicarla'],
+['necesito servidores con alta disponibilidad','quiero pasar mis servidores físicos a la nube','necesito un servidor dedicado para mi empresa','busco un servidor con GPU para IA','tengo un ERP y necesito dónde alojarlo','necesito servidores Windows para mi empresa','necesito infraestructura a medida','busco cambiar de proveedor de servidores','necesito entornos de pruebas y de producción','mi sistema creció y necesito más capacidad'],
+['quiero ofrecer email marketing a mis clientes','necesito hosting para mis clientes','quiero revender sitios web a mis clientes','administro 20 sitios de clientes en un panel','necesito SSL para todos mis clientes','enviar campañas de email para varios clientes','soy revendedor de hosting y busco proveedor','mi agencia arma tiendas online para clientes','necesito dominios para mis clientes','quiero migrar los sitios de mis clientes']].map(a=>a.map(s=>s.charAt(0).toUpperCase()+s.slice(1)));
+let TYPE=TYPES[0];
+let ti=0,ci=0,del=false,tm;const live=true;
+const tick=()=>{const w=TYPE[ti];ci+=del?-1:1;q.placeholder=w.slice(0,ci);if(!del&&ci===w.length){del=true;tm=setTimeout(tick,1600);return}if(del&&ci===0){del=false;ti=(ti+1)%TYPE.length}tm=setTimeout(tick,del?28:60)};
+const stop=()=>{clearTimeout(tm);q.placeholder=TYPE[0]};
+window._rt=i=>{TYPE=TYPES[i]||TYPES[0];ti=0;ci=0;del=false;clearTimeout(tm);if(live&&document.activeElement!==q)tick();else q.placeholder=TYPE[0]};
+q.addEventListener('focus',stop);
+q.addEventListener('blur',()=>{if(!q.value)window._rt(tab)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();stop();anon.classList.remove('pick');if(!q.value)q.value=TYPE[0];read(q.value)});
+setTab(0);if(!live)stop();
+}</script>
+</body>
+</html>

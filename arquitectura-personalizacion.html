@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home personalizada para clientes conocidos</title>
+<meta name="claude:search" content="Documento de arquitectura para mostrar en la home de un proveedor de hosting una oferta personalizada a clientes conocidos. Explica con un diagrama cómo la IA de Customer.io arma la oferta, cómo backoffice la guarda y la expone por API y cómo el sitio la muestra con una cookie compartida. Incluye responsabilidades por equipo, contrato JSON, datos existentes, costo estimado de la IA, decisiones y preguntas abiertas. Página de fondo blanco, estilo documento técnico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: documento técnico de trabajo, claro y directo, para llevar a reuniones con cada equipo.
+   IDEA: un brief de arquitectura impreso: conclusión arriba, el diagrama como pieza central, después el detalle.
+   PICTURE: el diagrama de capas por equipo, con un color por responsable.
+   COLOUR: siempre fondo blanco (pedido explícito). Azul web, naranja Customer.io, verde backoffice; texto casi negro.
+   TYPE y LAYOUT: Plus Jakarta Sans, columna de lectura de 860 px, tablas a lo ancho, se apila en celular. */
+:root{color-scheme:light;--ink:#1c1b22;--soft:#5d5c69;--line:#e6e5ec;--bg:#ffffff;--zebra:#f7f7fa;--web:#2f6fe4;--cio:#e0632f;--bo:#1d9b72}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff!important;color:var(--ink)}
+body{margin:0;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:700;margin:0 0 8px;text-wrap:balance}
+.meta{color:var(--soft);font-size:14px;margin:0 0 32px}
+h2{font-size:22px;letter-spacing:-.01em;font-weight:700;margin:48px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:16px;font-weight:700;margin:24px 0 8px}
+p{margin:0 0 14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#f1f0f5;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#f7f7fa;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:0 0 14px}
+pre code{background:none;padding:0;font-size:inherit}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+.fig{margin:8px 0 10px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+.fig svg{display:block;width:100%;height:auto}
+.cap{color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:#f7f7fa}
+td:first-child{font-weight:600;white-space:nowrap}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:5px;width:14px;height:14px;border:1.5px solid #9a99a8;border-radius:4px}
+@media(max-width:600px){.wrap{padding:28px 16px 56px}h2{font-size:20px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--soft)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p style="margin:0 0 20px;font-size:14px"><a href="index.html" style="color:#5d5c69;font-weight:600">← Volver a la home</a></p>
+<h1>Home personalizada para clientes conocidos</h1>
+<p class="meta">Propuesta de arquitectura de alto nivel · actualizado el 9 de diciembre de 2026</p>
+
+<h2>Resumen</h2>
+<p>Cuando un cliente conocido entra a donweb.com, la home le muestra una oferta armada para él: un título, un producto destacado y tres secundarios. La oferta la decide la IA de Customer.io con los productos que tiene, cómo navega y su interés por cada producto; nadie arma ofertas a mano.</p>
+<p>La decisión central es calcular la oferta antes y no en cada visita: la API de Customer.io para leer datos de una persona admite unos 10 pedidos por segundo, muy por debajo del tráfico de la home. Customer.io calcula la oferta cuando algo del cliente cambia, la envía a backoffice, y el sitio solo la lee y la muestra. Si no hay oferta, el visitante ve la home "Sin identificar".</p>
+<p>Este documento es una propuesta de alto nivel para acordar con cada equipo qué le toca hacer.</p>
+
+<h2>Arquitectura</h2>
+<div class="fig">
+<svg viewBox="0 0 760 808" role="img" aria-label="La oferta se calcula en Customer.io y el sitio solo la muestra" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">
+<defs><marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9a8b3"/></marker></defs>
+<text x="40" y="32" font-size="15" font-weight="700" fill="#1c1b22">La oferta se calcula en Customer.io y el sitio solo la muestra</text>
+<!-- fuentes -->
+<rect x="40" y="56" width="208" height="72" rx="8" fill="#ddf3ea" stroke="#1d9b72" stroke-width="2"/>
+<text x="144" y="80" text-anchor="middle" font-weight="600" fill="#1c1b22">Backoffice</text>
+<text x="144" y="98" text-anchor="middle" font-size="11.5" fill="#1c1b22">Productos contratados</text>
+<text x="144" y="114" text-anchor="middle" font-size="11.5" fill="#1c1b22">y facturación</text>
+<rect x="276" y="56" width="208" height="72" rx="8" fill="#e3ecfb" stroke="#2f6fe4" stroke-width="2"/>
+<text x="380" y="80" text-anchor="middle" font-weight="600" fill="#1c1b22">Sitio web</text>
+<text x="380" y="98" text-anchor="middle" font-size="11.5" fill="#1c1b22">Páginas vistas, clics</text>
+<text x="380" y="114" text-anchor="middle" font-size="11.5" fill="#1c1b22">e impresiones de la oferta</text>
+<rect x="512" y="56" width="208" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="616" y="80" text-anchor="middle" font-weight="600" fill="#1c1b22">BI y datos</text>
+<text x="616" y="98" text-anchor="middle" font-size="11.5" fill="#1c1b22">Uso de servicios</text>
+<text x="616" y="114" text-anchor="middle" font-size="11.5" fill="#1c1b22">y otros datos</text>
+<!-- contenedores -->
+<rect x="40" y="168" width="680" height="248" rx="12" fill="#fef5f0" stroke="#e0632f" stroke-width="1.25"/>
+<text x="56" y="192" font-size="15" font-weight="700" fill="#1c1b22">Customer.io</text>
+<text x="704" y="192" text-anchor="end" font-size="11.5" fill="#5d5c69">Lo administra el equipo de Customer.io</text>
+<rect x="40" y="456" width="680" height="128" rx="12" fill="#f1faf6" stroke="#1d9b72" stroke-width="1.25"/>
+<text x="56" y="480" font-size="15" font-weight="700" fill="#1c1b22">Backoffice</text>
+<text x="156" y="480" font-size="11.5" fill="#5d5c69">Servicio de recomendaciones</text>
+<rect x="40" y="628" width="680" height="128" rx="12" fill="#f3f7fe" stroke="#2f6fe4" stroke-width="1.25"/>
+<text x="56" y="652" font-size="15" font-weight="700" fill="#1c1b22">Sitio web</text>
+<text x="704" y="652" text-anchor="end" font-size="11.5" fill="#5d5c69">Lo hace el equipo web</text>
+<!-- conectores -->
+<g fill="none" stroke="#a9a8b3" stroke-width="1.25">
+<path d="M144 128V166" marker-end="url(#arq-arrow)"/><path d="M380 128V166" marker-end="url(#arq-arrow)"/><path d="M616 128V166" marker-end="url(#arq-arrow)"/>
+<path d="M296 280V310" marker-end="url(#arq-arrow)"/><path d="M446 280V296H330V310" marker-end="url(#arq-arrow)"/>
+<path d="M200 356H222" marker-end="url(#arq-arrow)"/><path d="M368 356H390" marker-end="url(#arq-arrow)"/><path d="M536 356H558" marker-end="url(#arq-arrow)"/>
+<path d="M632 400V494" marker-end="url(#arq-arrow)"/>
+<path d="M498 532H484" marker-end="url(#arq-arrow)"/><path d="M277 532H263" marker-end="url(#arq-arrow)"/>
+<path d="M208 568V666" marker-end="url(#arq-arrow)"/>
+</g>
+<!-- customer.io -->
+<rect x="56" y="208" width="316" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="214" y="232" text-anchor="middle" font-weight="600" fill="#1c1b22">Perfil del cliente</text>
+<text x="214" y="250" text-anchor="middle" font-size="11.5" fill="#1c1b22">Productos, cuenta, pagos y eventos</text>
+<text x="214" y="266" text-anchor="middle" font-size="11.5" fill="#1c1b22">de navegación de cada cliente</text>
+<rect x="388" y="208" width="316" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="546" y="232" text-anchor="middle" font-weight="600" fill="#1c1b22">Intereses por producto (nuevo)</text>
+<text x="546" y="250" text-anchor="middle" font-size="11.5" fill="#1c1b22">interes_productos: un puntaje por familia</text>
+<text x="546" y="266" text-anchor="middle" font-size="11.5" fill="#1c1b22">Suma con visitas y clics, resta sin actividad</text>
+<rect x="56" y="312" width="144" height="88" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="128" y="336" text-anchor="middle" font-weight="600" fill="#1c1b22">Disparador</text>
+<text x="128" y="354" text-anchor="middle" font-size="11.5" fill="#1c1b22">Compra, baja o</text>
+<text x="128" y="370" text-anchor="middle" font-size="11.5" fill="#1c1b22">renovación, interés</text>
+<text x="128" y="386" text-anchor="middle" font-size="11.5" fill="#1c1b22">en alza o semanal</text>
+<rect x="224" y="312" width="144" height="88" rx="8" fill="#fbe2d6" stroke="#e0632f" stroke-width="2"/>
+<text x="296" y="336" text-anchor="middle" font-weight="600" fill="#1c1b22">Paso de IA</text>
+<text x="296" y="354" text-anchor="middle" font-size="11.5" fill="#1c1b22">Elige productos de</text>
+<text x="296" y="370" text-anchor="middle" font-size="11.5" fill="#1c1b22">una lista cerrada</text>
+<text x="296" y="386" text-anchor="middle" font-size="11.5" fill="#1c1b22">y escribe textos</text>
+<rect x="392" y="312" width="144" height="88" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="464" y="336" text-anchor="middle" font-weight="600" fill="#1c1b22">Validación</text>
+<text x="464" y="354" text-anchor="middle" font-size="11.5" fill="#1c1b22">Descarta lo que ya</text>
+<text x="464" y="370" text-anchor="middle" font-size="11.5" fill="#1c1b22">tiene o no existe</text>
+<text x="464" y="386" text-anchor="middle" font-size="11.5" fill="#1c1b22">en el catálogo</text>
+<rect x="560" y="312" width="144" height="88" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="632" y="336" text-anchor="middle" font-weight="600" fill="#1c1b22">Webhook</text>
+<text x="632" y="354" text-anchor="middle" font-size="11.5" fill="#1c1b22">Envía la oferta</text>
+<text x="632" y="370" text-anchor="middle" font-size="11.5" fill="#1c1b22">validada a</text>
+<text x="632" y="386" text-anchor="middle" font-size="11.5" fill="#1c1b22">backoffice</text>
+<!-- backoffice -->
+<rect x="498" y="496" width="205" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="600" y="520" text-anchor="middle" font-weight="600" fill="#1c1b22">Recibe y guarda</text>
+<text x="600" y="538" text-anchor="middle" font-size="11.5" fill="#1c1b22">Última oferta</text>
+<text x="600" y="554" text-anchor="middle" font-size="11.5" fill="#1c1b22">de cada cliente</text>
+<rect x="277" y="496" width="205" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="379" y="520" text-anchor="middle" font-weight="600" fill="#1c1b22">Completa la oferta</text>
+<text x="379" y="538" text-anchor="middle" font-size="11.5" fill="#1c1b22">Precios, planes y links</text>
+<text x="379" y="554" text-anchor="middle" font-size="11.5" fill="#1c1b22">desde el catálogo</text>
+<rect x="56" y="496" width="205" height="72" rx="8" fill="#ddf3ea" stroke="#1d9b72" stroke-width="2"/>
+<text x="158" y="520" text-anchor="middle" font-weight="600" fill="#1c1b22">API de recomendaciones</text>
+<text x="158" y="538" text-anchor="middle" font-size="11.5" fill="#1c1b22">Estructura fija para</text>
+<text x="158" y="554" text-anchor="middle" font-size="11.5" fill="#1c1b22">el sitio y cookie firmada</text>
+<text x="220" y="612" font-size="11.5" fill="#5d5c69">Cookie firmada en .donweb.com, vence en 24 horas</text>
+<!-- sitio -->
+<rect x="56" y="668" width="205" height="72" rx="8" fill="#e3ecfb" stroke="#2f6fe4" stroke-width="2"/>
+<text x="158" y="692" text-anchor="middle" font-weight="600" fill="#1c1b22">Home donweb.com</text>
+<text x="158" y="710" text-anchor="middle" font-size="11.5" fill="#1c1b22">Título, destacado y</text>
+<text x="158" y="726" text-anchor="middle" font-size="11.5" fill="#1c1b22">3 secundarios</text>
+<rect x="277" y="668" width="205" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="379" y="692" text-anchor="middle" font-weight="600" fill="#1c1b22">micuenta.donweb.com</text>
+<text x="379" y="710" text-anchor="middle" font-size="11.5" fill="#1c1b22">Lee la misma cookie</text>
+<text x="379" y="726" text-anchor="middle" font-size="11.5" fill="#1c1b22">y muestra la oferta</text>
+<rect x="498" y="668" width="205" height="72" rx="8" fill="#fff" stroke="#bdbcc6" stroke-width="1.25"/>
+<text x="600" y="692" text-anchor="middle" font-weight="600" fill="#1c1b22">Respaldo: Sin identificar</text>
+<text x="600" y="710" text-anchor="middle" font-size="11.5" fill="#1c1b22">Sin sesión, sin oferta</text>
+<text x="600" y="726" text-anchor="middle" font-size="11.5" fill="#1c1b22">o con la oferta vencida</text>
+<!-- clave -->
+<rect x="40" y="774" width="12" height="12" rx="3" fill="#e3ecfb" stroke="#2f6fe4"/><text x="58" y="784" font-size="11.5" fill="#5d5c69">Equipo web</text>
+<rect x="150" y="774" width="12" height="12" rx="3" fill="#fbe2d6" stroke="#e0632f"/><text x="168" y="784" font-size="11.5" fill="#5d5c69">Customer.io</text>
+<rect x="262" y="774" width="12" height="12" rx="3" fill="#ddf3ea" stroke="#1d9b72"/><text x="280" y="784" font-size="11.5" fill="#5d5c69">Backoffice</text>
+<rect x="370" y="774" width="12" height="12" rx="3" fill="#fff" stroke="#bdbcc6"/><text x="388" y="784" font-size="11.5" fill="#5d5c69">BI y datos</text>
+<rect x="476" y="774" width="12" height="12" rx="3" fill="#fff" stroke="#bdbcc6" stroke-dasharray="3 2"/><text x="494" y="784" font-size="11.5" fill="#5d5c69">Borde punteado: pieza nueva</text>
+</svg>
+</div>
+<p class="cap">Los datos de backoffice, del sitio y de BI llegan a Customer.io; ahí la IA arma la oferta, que viaja a backoffice y de ahí al sitio por una API y una cookie compartida.</p>
+
+<h2>Cómo funciona</h2>
+<ol>
+<li><strong>Los datos llegan a Customer.io.</strong> Backoffice envía productos contratados y facturación. El sitio envía páginas vistas y el evento <code>website_interaccion</code>. Una automatización en Customer.io resume esas señales en un atributo de interés por producto (<code>interes_productos</code>).</li>
+<li><strong>Algo cambia y se dispara el recálculo.</strong> Una compra, una baja, una renovación, un salto en el interés por un producto, o el recálculo semanal.</li>
+<li><strong>La IA arma la oferta.</strong> Un paso de IA dentro de la automatización recibe el perfil del cliente y la lista cerrada de productos que se pueden ofrecer, y devuelve la oferta en un JSON con forma fija.</li>
+<li><strong>Se valida.</strong> La automatización descarta productos que el cliente ya tiene o que no están en el catálogo, y si la respuesta no sirve, no se envía nada.</li>
+<li><strong>Customer.io la envía a backoffice</strong> por webhook. Backoffice guarda la última oferta de cada cliente.</li>
+<li><strong>Backoffice la completa</strong> con precios, links y planes del catálogo, y la expone en una API para el sitio.</li>
+<li><strong>El sitio la muestra.</strong> Si el visitante tiene sesión y una cookie vigente, la home pinta la oferta al instante; si no, la pide a la API y guarda la cookie en <code>.donweb.com</code>, que también lee micuenta.donweb.com.</li>
+<li><strong>Se mide.</strong> El sitio envía a Customer.io qué oferta vio cada cliente y en qué hizo clic, para comparar resultados y ajustar el prompt.</li>
+</ol>
+
+<h2>Quién hace qué</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Equipo</th><th>Qué le toca</th><th>Qué entrega</th></tr></thead>
+<tbody>
+<tr><td data-l="Equipo">Web</td><td data-l="Qué le toca">Plantilla de la home con estructura fija y la versión "Sin identificar" de respaldo. Lectura de la cookie y llamado a la API cuando falta. Envío de páginas vistas, <code>website_interaccion</code> con <code>producto_relacionado</code>, impresiones y clics de la oferta.</td><td data-l="Qué entrega">Home y micuenta mostrando la oferta; eventos completos en Customer.io</td></tr>
+<tr><td data-l="Equipo">Customer.io</td><td data-l="Qué le toca">Atributo <code>interes_productos</code> y su automatización. Automatización de la oferta: disparadores, paso de IA, validación y webhook. Lista de productos permitidos y reglas. Medición.</td><td data-l="Qué entrega">Oferta validada enviada a backoffice por cada cliente que cambia</td></tr>
+<tr><td data-l="Equipo">Backoffice</td><td data-l="Qué le toca">Envío de productos y facturación a Customer.io, si falta algo. Endpoint que recibe el webhook y guarda la última oferta por cliente. Cruce con catálogo y precios. API para el sitio y firma de la cookie.</td><td data-l="Qué entrega">API de recomendaciones con contrato acordado</td></tr>
+<tr><td data-l="Equipo">BI y datos</td><td data-l="Qué le toca">Revisión de qué datos de uso de servicios hacen falta además de los que ya llegan.</td><td data-l="Qué entrega">Atributos actualizados en Customer.io</td></tr>
+<tr><td data-l="Equipo">Legales</td><td data-l="Qué le toca">Validación del uso de datos de compra y navegación para personalizar, y de la cookie.</td><td data-l="Qué entrega">Criterio de consentimiento</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Contrato de la oferta</h2>
+<p>El sitio siempre recibe la misma estructura; cambia el contenido, no la forma. La IA elige productos por su ID y escribe los textos; los precios, links y planes los agrega backoffice desde el catálogo, así la IA nunca inventa un precio.</p>
+<p>Primera versión, para acordar entre web y backoffice (los valores son de ejemplo):</p>
+<pre><code>{
+  "cliente_id": "123456",
+  "version": "2026-12-09T15:00:00Z",
+  "vence": "2026-12-10T15:00:00Z",
+  "pestana": "Marketing",
+  "titulo": "Llega a más clientes con tu dominio",
+  "bajada": "Ya tienes tu sitio: suma campañas de email y correo con tu marca.",
+  "destacado": { "producto_id": "email-marketing", "motivo": "Tiene sitio y tráfico, sin campañas" },
+  "secundarios": [
+    { "producto_id": "correo-profesional" },
+    { "producto_id": "certificado-ssl" },
+    { "producto_id": "email-transaccional" }
+  ]
+}</code></pre>
+<p>Campos que agrega backoffice por cada producto: nombre, precio vigente, moneda, plan sugerido y URL de la landing. El campo <code>motivo</code> no se muestra; sirve para revisar por qué la IA eligió cada oferta.</p>
+
+<h2>Lo que ya existe en Customer.io</h2>
+<p>Relevado en el workspace DonWeb Producción (plan Premium, región US) el 9 de diciembre de 2026, solo con lecturas.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Tema</th><th>Situación actual</th></tr></thead>
+<tbody>
+<tr><td data-l="Tema">Créditos de IA</td><td data-l="Situación actual">Cupo gratis de 10.000 créditos por mes, sin uso este mes; se renueva el 1 de enero de 2027. Solo cubre los modelos económicos (Claude Haiku 5.5). Desde la conexión actual no se pueden comprar más.</td></tr>
+<tr><td data-l="Tema">Modelos</td><td data-l="Situación actual">Claude Haiku 5.5 es el predeterminado y el más barato. Sonnet y Gemini Pro consumen 20 veces más; Opus, 40 veces.</td></tr>
+<tr><td data-l="Tema">Qué tiene contratado</td><td data-l="Situación actual"><code>hosting_shared</code>, <code>hosting_wordpress</code>, <code>hosting_cloud_server</code>, <code>hosting_vps</code>, <code>hosting_dedicado</code>, <code>dominios_*</code>, <code>ssl*</code>, <code>email_profesional</code>, <code>sitiosimple_*</code>, <code>envialosimple_*</code>, <code>licencias_clouds</code>, <code>servicios_pagos_activos</code></td></tr>
+<tr><td data-l="Tema">Contexto de la cuenta</td><td data-l="Situación actual"><code>tipo_cliente</code>, <code>antiguedad_meses</code>, <code>pais</code>, <code>moneda_codigo</code>, <code>fecha_ultimo_login</code>, <code>fecha_ultima_compra</code></td></tr>
+<tr><td data-l="Tema">Navegación</td><td data-l="Situación actual">Páginas vistas con URL en donweb.com, micuenta y el panel de SitioSimple. Evento <code>website_interaccion</code> con <code>producto_relacionado</code> (unos 2.000 por día).</td></tr>
+<tr><td data-l="Tema">Otros eventos útiles</td><td data-l="Situación actual"><code>servicio_activado</code>, <code>servicio_cancelado</code>, <code>servicio_renovado</code>, <code>order completed</code>, <code>product viewed</code>, <code>dominio_buscado</code>, <code>added to cart</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Alertas: existe un atributo <code>oferta_cliente</code> de uso desconocido, y hay atributos duplicados o viejos (<code>email</code>, <code>mail</code>, <code>Correo</code>; <code>nombre</code>, <code>Nombre</code>, <code>nombe</code>) que conviene depurar antes de pasárselos a la IA.</p>
+
+<h2>Costo estimado de la IA</h2>
+<p>Calcular la oferta para toda la base activa (unos 125.000 clientes) cuesta alrededor de USD 60 por pasada completa; con recálculo solo para quien cambia, el gasto mensual queda entre USD 10 y 30.</p>
+<p>La base del cálculo es una prueba real del paso de IA en Customer.io, el 9 de diciembre de 2026, con un cliente que solo tiene dominios: consumió 4,6 créditos con Claude Haiku 5.5. Customer.io vende créditos adicionales a USD 10 cada 100.000, solo en paquetes de 100.000 (<a href="https://docs.customer.io/accounts-and-workspaces/ai-credits">documentación de Customer.io</a>). El cupo gratis de 10.000 créditos por mes cubre unos 2.150 clientes.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Frecuencia</th><th>Créditos por mes</th><th>Costo aproximado</th></tr></thead>
+<tbody>
+<tr><td data-l="Frecuencia">Pasada inicial (una vez)</td><td data-l="Créditos por mes">580.000</td><td data-l="Costo aproximado">USD 60</td></tr>
+<tr><td data-l="Frecuencia">Solo cuando algo cambia (ej. 15.000 clientes por mes)</td><td data-l="Créditos por mes">70.000</td><td data-l="Costo aproximado">USD 10 o menos</td></tr>
+<tr><td data-l="Frecuencia">Toda la base, semanal</td><td data-l="Créditos por mes">2.500.000</td><td data-l="Costo aproximado">USD 260</td></tr>
+<tr><td data-l="Frecuencia">Toda la base, diaria</td><td data-l="Créditos por mes">17.400.000</td><td data-l="Costo aproximado">USD 1.740</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>El costo por cliente puede subir.</strong> Un perfil con más productos y navegación, o un prompt con <code>interes_productos</code>, usa más créditos. Para presupuestar conviene tomar entre 5 y 8 créditos por cliente: USD 60 a 100 por pasada completa.</li>
+<li><strong>Las pruebas también consumen créditos.</strong> Cada uso de "Test prompt" descuenta del saldo.</li>
+<li><strong>Si se acaban los créditos</strong>, Customer.io usa valores de respaldo y no genera ofertas nuevas; el sitio muestra la home "Sin identificar". Conviene configurar alertas de saldo.</li>
+<li><strong>Compra:</strong> la hace un administrador de la cuenta desde la sección de facturación de Customer.io.</li>
+</ul>
+
+<h2>Decisiones propuestas</h2>
+<ul>
+<li><strong>Oferta precalculada, no en tiempo real.</strong> Customer.io decide cuando algo cambia y empuja el resultado a backoffice; el sitio nunca consulta Customer.io al cargar la página.</li>
+<li><strong>Un solo atributo de intereses (<code>interes_productos</code>).</strong> Un puntaje por familia de productos (hosting, WordPress, SitioSimple, dominios, correo, EnvialoSimple, cloud, dedicados, etc.), alimentado por <code>producto_relacionado</code> y por las URLs de las páginas vistas: suma por visitas, interacciones y carrito, resta por inactividad y vuelve a cero cuando el cliente contrata ese producto.</li>
+<li><strong>La IA elige, no inventa.</strong> Recibe una lista cerrada de productos permitidos y devuelve IDs y textos; nunca precios ni links. Se usa Claude Haiku 5.5 para entrar en el cupo gratis.</li>
+<li><strong>Recálculo por eventos más uno semanal.</strong> Se dispara con compras, bajas, renovaciones y cambios fuertes de interés, y una vez por semana para que ninguna oferta quede vieja. Así los créditos se gastan en quien se movió.</li>
+<li><strong>Cookie compartida en <code>.donweb.com</code>.</strong> Firmada por backoffice, con IDs, textos y vencimiento (24 horas para empezar), sin datos personales ni precios; se invalida cuando el cliente compra. La leen la home y micuenta.donweb.com.</li>
+<li><strong>Siempre hay respaldo.</strong> Sin sesión, sin oferta o con la oferta vencida, se muestra la home "Sin identificar".</li>
+</ul>
+
+<h2>Preguntas abiertas</h2>
+<h3>Customer.io</h3>
+<ul class="check">
+<li>¿Qué es <code>oferta_cliente</code>, quién lo carga y choca con este proyecto?</li>
+<li>¿Cuántas ofertas rinden 10.000 créditos? Medirlo con una prueba del paso de IA.</li>
+<li>¿Quién arma y mantiene <code>interes_productos</code> y con qué pesos por señal?</li>
+<li>¿Qué atributos duplicados se depuran antes de usarlos?</li>
+<li>¿Alguna automatización actual ya usa pasos de IA?</li>
+</ul>
+<h3>Backoffice</h3>
+<ul class="check">
+<li>¿Qué identificador común usamos entre sitio, micuenta y Customer.io?</li>
+<li>¿Dónde se guarda la última oferta por cliente?</li>
+<li>¿Quién firma la cookie y con qué clave?</li>
+<li>¿Qué datos de productos y facturación faltan en Customer.io?</li>
+</ul>
+<h3>Web</h3>
+<ul class="check">
+<li>¿Cómo sabe la home que el visitante tiene sesión de micuenta?</li>
+<li>¿Qué se muestra mientras se pide la oferta a la API?</li>
+</ul>
+<h3>Legales</h3>
+<ul class="check">
+<li>¿Qué consentimiento hace falta para personalizar con datos de compra y navegación, y para la cookie?</li>
+</ul>
+
+<h2>Próximos pasos</h2>
+<ol>
+<li>Reunión con el equipo de Customer.io: validar la arquitectura, <code>interes_productos</code> y las preguntas de su lista.</li>
+<li>Reunión con backoffice: acordar el contrato de la oferta, el identificador común y la cookie.</li>
+<li>Prueba del paso de IA con 10 clientes reales para medir créditos por oferta y calidad de las recomendaciones.</li>
+<li>Consulta a legales sobre consentimiento.</li>
+<li>Piloto en la home con un grupo chico de clientes y comparación contra la home "Sin identificar".</li>
+</ol>
+</main>
+</body>
+</html>
