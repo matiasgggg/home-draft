@@ -41,23 +41,23 @@ a{color:inherit;text-decoration:none}
 /* ---------- fondo degradé + buscador de dominios (igual al actual) ---------- */
 .band{background:linear-gradient(rgb(188,189,248) 0%,#fff 70.68%)}
 .dom{display:flex;align-items:center;gap:16px;padding:22px 0 26px}
-.dbox{flex:1;display:flex;align-items:center;background:#fff;border-radius:10px;box-shadow:0 0 15px rgba(36,0,60,.15);padding:7px 7px 7px 24px;height:54px}
+.dbox{flex:1;display:flex;align-items:center;background:#fff;border-radius:18px;box-shadow:0 0 15px rgba(36,0,60,.15);padding:7px 7px 7px 24px;height:54px}
 .dbox input{flex:1;border:0;outline:0;font-size:17px;font-weight:600;background:transparent;min-width:0}
 .dbox input::placeholder{color:#8a8d97;font-weight:600}
-.btn-green{background:var(--green);color:#fff;border:0;border-radius:5px;height:38px;padding:0 15px;font:600 13px var(--sans);text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.btn-green{background:var(--green);color:#fff;border:0;border-radius:11px;height:38px;padding:0 15px;font:600 13px var(--sans);text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
 .from{font-size:12.5px;line-height:1.15;color:var(--ink);white-space:nowrap}
 .from b{font-size:20px;font-weight:700}
 .from small{font-size:12px}
 
 /* ---------- NUEVO HEADER: paso 1 ---------- */
-.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(170deg,#7b6fe0 0%,#5e52c9 100%);color:#fff;padding:54px 56px 44px;isolation:isolate}
+.hero{position:relative;overflow:hidden;border-radius:36px;background:linear-gradient(170deg,#7b6fe0 0%,#5e52c9 100%);color:#fff;padding:54px 56px 44px;isolation:isolate}
 .glow{position:absolute;z-index:-1;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0));left:50%;top:-330px;transform:translateX(-50%)}
 .hhead{text-align:center;max-width:820px;margin:0 auto}
 .hero h1{font:700 clamp(36px,4.4vw,62px)/1.05 var(--cond);letter-spacing:-.005em}
 .hero .lead{font:300 clamp(17px,1.6vw,23px)/1.35 var(--sans);margin-top:12px;color:rgba(255,255,255,.92)}
 
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
-.card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:12px;padding:22px 22px 22px;cursor:pointer;box-shadow:0 22px 40px -22px rgba(20,0,90,.75);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:26px;padding:22px 22px 22px;cursor:pointer;box-shadow:0 22px 40px -22px rgba(20,0,90,.75);transition:transform .25s,box-shadow .25s;overflow:hidden}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -22px rgba(20,0,90,.85)}
 .card:hover::before{transform:scaleX(1)}
@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
 .c4{--g:linear-gradient(160deg,#4b2fd9,#170a55);--gs:#170a55;--tc:#5a3ff0;--tb:#eeeaff}
 
 
-.pic{position:relative;display:block;border-radius:9px;background:var(--pb);margin:-8px -8px 18px;overflow:hidden}
+.pic{position:relative;display:block;border-radius:18px;background:var(--pb);margin:-8px -8px 18px;overflow:hidden}
 .pic .ill{display:block;width:100%;height:auto}
 .pic .ia{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px)}
 .c1{--pb:linear-gradient(160deg,#e9f3ff,#d4e7ff)}.c2{--pb:linear-gradient(160deg,#e6faf3,#cdf1e3)}.c3{--pb:linear-gradient(160deg,#fff4ea,#ffe2cc)}.c4{--pb:linear-gradient(160deg,#f1eeff,#ddd6ff)}
@@ -89,6 +89,67 @@ a{color:inherit;text-decoration:none}
 .ask input::placeholder{color:#9497a3}
 .btn-orange{background:var(--orange);color:#fff;border:0;border-radius:999px;height:42px;padding:0 26px;font:600 15px var(--sans);display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:filter .2s}
 .btn-orange:hover{filter:brightness(1.06)}
+
+
+/* ---------- paso 2 y 3 ---------- */
+.land #v2{animation:none}
+.land #v2 .hhead{animation:fadeup .5s .45s both}
+.land #v2 .tl{animation-delay:calc(.75s + var(--i)*70ms)}
+.land .askl,.land .ask{animation:fadeup .5s .7s both}
+.land #ptabs{animation:fadein .35s .55s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.flyp{position:fixed;z-index:30;pointer-events:none;overflow:hidden;box-shadow:0 22px 40px -22px rgba(20,0,90,.75)}
+.flyp .card{position:absolute;left:0;top:0;margin:0;transform-origin:top left;box-shadow:none;pointer-events:none}
+.flyl{position:absolute;inset:0;display:grid;place-items:center;font:400 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;opacity:0}
+#v1,#v2{animation:fadeup .45s ease both}
+#v2[hidden],#v1[hidden]{display:none}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ptabs2{display:flex;justify-content:center;margin-bottom:26px}
+#ptabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+#ptabs button{border:0;background:transparent;color:#fff;font:400 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;padding:11px 22px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+#ptabs button:hover{background:rgba(255,255,255,.12)}
+#ptabs button.on{background:#fff;color:#4b3fc0;font-weight:700;box-shadow:0 6px 14px -8px rgba(20,0,90,.6)}
+#v2 .hhead h1{font-size:clamp(30px,3.4vw,46px)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.tl{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:22px;padding:18px 18px 20px;cursor:pointer;box-shadow:0 22px 40px -22px rgba(20,0,90,.75);transition:transform .25s,box-shadow .25s;animation:fadeup .4s both;animation-delay:calc(var(--i)*60ms)}
+.tl:hover{transform:translateY(-5px)}
+.tl.on{transform:translateY(-5px);box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(255,255,255,.35),0 26px 44px -22px rgba(20,0,90,.9)}
+.tl .ti{width:50px;height:50px;border-radius:14px;background:var(--g);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 10px 18px -10px var(--gs)}
+.tl .ti svg{width:26px;height:26px}
+.tl b{font:700 20px/1.15 var(--cond);display:flex;align-items:center;gap:7px}
+.tl b svg{width:14px;height:14px;flex:none;color:var(--orange);transition:transform .25s}
+.tl:hover b svg{transform:translateX(4px)}
+.tl.on b svg{transform:rotate(90deg)}
+.tl .s{font-size:13.5px;line-height:1.45;color:var(--soft);margin-top:6px}
+.g-lav{--g:linear-gradient(160deg,#8b6cff,#5a3ff0);--gs:#5a3ff0}.g-sky{--g:linear-gradient(160deg,#2f9bff,#0058d6);--gs:#0058d6}.g-peach{--g:linear-gradient(160deg,#ff9a2e,#ff5500);--gs:#ff5500}.g-mint{--g:linear-gradient(160deg,#00c593,#00684b);--gs:#00684b}.g-butter{--g:linear-gradient(160deg,#ffc23f,#f08c00);--gs:#f08c00}
+.stp{margin-top:18px;background:#fff;color:var(--ink);border-radius:28px;padding:22px 24px 24px;box-shadow:0 22px 40px -22px rgba(20,0,90,.75);animation:fadeup .35s both;scroll-margin:20px}
+.stp .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.stp h3{font:700 24px/1.15 var(--cond);color:var(--ink)}
+.stp .x{border:1.5px solid #d7d9e2;background:#fff;border-radius:999px;padding:7px 16px;font:600 13px var(--sans);color:var(--ink);cursor:pointer}
+.stp .x:hover{border-color:var(--ink)}
+.chs{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px}
+.chs .cg{grid-column:1/-1;font:700 13px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#8a8d97;margin:6px 2px 0}
+.chs .cg:not(:first-child){margin-top:12px}
+.ch{display:flex;align-items:center;gap:12px;background:#f5f6fa;border:1.5px solid transparent;border-radius:18px;padding:14px 14px 14px 16px;transition:border-color .2s,background .2s,transform .2s}
+.ch:hover{background:#fff;border-color:var(--violet);transform:translateY(-2px)}
+.ch .mono{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--g);color:#fff;font:700 14px/1 var(--cond)}
+.ch .tx{flex:1;min-width:0}
+.ch b{display:block;font:700 17px/1.2 var(--cond);color:var(--ink)}
+.ch .d{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-top:3px}
+.ch .go{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--orange);box-shadow:0 0 0 1px #e3e5ec}
+.ch:hover .go{background:var(--orange);color:#fff;box-shadow:none}
+.ch .go svg{width:12px;height:12px}
+.chx{grid-column:1/-1;display:flex;align-items:center;gap:16px;border-radius:20px;padding:16px 18px;background:linear-gradient(110deg,#f1edff,#e4f2ff);border:1.5px solid #d9d1ff}
+.chx .sp{width:44px;height:44px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(90,50,220,.5)}
+.chx .sp svg{width:24px;height:24px}
+.chx .tx{flex:1}
+.chx b{display:block;font:700 19px/1.2 var(--cond);color:var(--ink)}
+.chx .tx>span{display:block;font-size:13.5px;line-height:1.45;color:var(--soft);margin-top:3px}
+.chx .btn-orange{height:40px;padding:0 20px;font-size:14px}
+.dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dl div{display:flex;flex-direction:column;gap:12px;background:#f5f6fa;border-radius:18px;padding:16px}
+.dl b{font:700 19px/1.2 var(--cond);word-break:break-all}
+.dl .btn-orange{height:36px;border-radius:999px;font-size:13.5px;justify-content:center}
 
 /* ---------- resto de la home (sin cambios, como referencia) ---------- */
 .rest{position:relative;padding:64px 0 0;text-align:center}
@@ -108,6 +169,9 @@ a{color:inherit;text-decoration:none}
   .menu{gap:18px}.menu span:nth-child(n+5){display:none}
   .cards{grid-template-columns:repeat(2,1fr)}
   .hero{padding:46px 36px 38px}
+  .shelf{grid-template-columns:repeat(2,1fr)}
+  .chs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* ---------- móvil ---------- */
 @media (max-width:720px){
@@ -119,15 +183,28 @@ a{color:inherit;text-decoration:none}
   .from{display:none}
   .dbox{height:48px;padding-left:16px}.dbox input{font-size:15px}
   .btn-green .t{display:none}
-  .hero{padding:32px 16px 24px;border-radius:16px}
+  .hero{padding:32px 16px 24px;border-radius:28px}
   .cards{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-  .card{padding:10px 10px 14px}
+  .card{padding:10px 10px 14px;border-radius:20px}
   .card::before{display:none}
-  .pic{margin:-2px -2px 10px;border-radius:7px}.pic .ia{top:5px;right:5px;transform:scale(.8);transform-origin:top right}
+  .pic{margin:-2px -2px 10px;border-radius:14px}.pic .ia{top:5px;right:5px;transform:scale(.8);transform-origin:top right}
   .tag{margin-bottom:6px;font-size:10.5px;padding:4px 6px}
   .card h2{font-size:17.5px;white-space:normal;display:block}
   .card h2 svg{display:inline-block;vertical-align:-2px;margin-left:4px;width:13px;height:13px}
   .card p{font-size:12.5px;line-height:1.45;margin-top:4px}
+  .ptabs2{margin:0 -16px 20px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+  .ptabs2::-webkit-scrollbar{display:none}
+  #ptabs button{padding:10px 14px;font-size:14px}
+  .shelf{gap:10px;margin-top:22px}
+  .tl{padding:12px 12px 14px;border-radius:18px}
+  .tl .ti{width:40px;height:40px;border-radius:12px;margin-bottom:10px}.tl .ti svg{width:21px;height:21px}
+  .tl b{font-size:17px;display:block}.tl b svg{display:inline-block;vertical-align:-1px;margin-left:3px;width:12px;height:12px}
+  .tl .s{font-size:12.5px}
+  .stp{padding:16px;border-radius:22px}
+  .stp h3{font-size:20px}
+  .chs{grid-template-columns:1fr}
+  .chx{flex-wrap:wrap}.chx .btn-orange{width:100%;justify-content:center}
+  .dl{grid-template-columns:1fr 1fr}
   .ask{flex-wrap:wrap;height:auto;padding:10px 10px 10px 18px;gap:8px 10px;margin-top:18px;border-radius:26px}
   .ask label{font-size:14px}
   .ask input{flex:1 1 0;font-size:14px;padding:6px 0}
@@ -151,26 +228,27 @@ a{color:inherit;text-decoration:none}
 
 <div class="band">
   <div class="wrap">
-    <form class="dom" onsubmit="return false">
+    <form class="dom" id="dbar">
       <div class="dbox">
-        <input type="text" placeholder="Escribe el dominio que deseas" aria-label="Dominio">
+        <input id="dn" type="text" placeholder="Escribe el dominio que deseas" aria-label="Dominio" autocomplete="off">
         <button class="btn-green" type="submit"><span class="t">Buscar dominio</span><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8Z"/><path d="M18 2l.9 2.1L21 5l-2.1.9L18 8l-.9-2.1L15 5l2.1-.9Z"/><path d="M19 14l.6 1.4L21 16l-1.4.6L19 18l-.6-1.4L17 16l1.4-.6Z"/></svg></button>
       </div>
       <div class="from">desde<br>$<b>9.900</b><small>/año</small></div>
     </form>
 
     <!-- ===== NUEVO HEADER ===== -->
-    <section class="hero" aria-labelledby="h">
+    <section class="hero" id="hero" aria-labelledby="h">
       <span class="glow" aria-hidden="true"></span>
+      <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset="1" stop-color="#4f8bff"/></linearGradient></defs></svg>
+      <div id="v1">
 
       <div class="hhead">
         <h1 id="h">¿Qué proyecto tienes en mente?</h1>
         <p class="lead">Selecciona una opción y te ayudamos a encontrar lo que necesitas:</p>
       </div>
 
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset="1" stop-color="#4f8bff"/></linearGradient></defs></svg>
       <div class="cards">
-        <button class="card c1" type="button">
+        <button class="card c1" type="button" data-t="0">
           <span class="pic"><svg class="ill" viewBox="0 0 260 150" aria-hidden="true"><defs><filter id="sh1" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1b1060" flood-opacity=".18"/></filter>
 <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa0ff"/><stop offset="1" stop-color="#6f55ff"/></linearGradient></defs>
 <g filter="url(#sh1)"><rect x="26" y="14" width="186" height="122" rx="9" fill="#fff"/></g>
@@ -190,7 +268,7 @@ a{color:inherit;text-decoration:none}
           <h2>Tener un sitio o tienda<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></h2>
           <p>Con IA o WordPress, dominio y correo, sin saber de tecnología.</p>
         </button>
-        <button class="card c2" type="button">
+        <button class="card c2" type="button" data-t="1">
           <span class="pic"><svg class="ill" viewBox="0 0 260 150" aria-hidden="true"><defs><filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1b1060" flood-opacity=".18"/></filter></defs><g class="ctr" transform="translate(11 -2)">
 <g filter="url(#sh2)"><rect x="26" y="14" width="186" height="122" rx="9" fill="#1d2130"/></g>
 <circle cx="35" cy="22" r="2.2" fill="#ff6a5c"/><circle cx="42" cy="22" r="2.2" fill="#ffc23f"/><circle cx="49" cy="22" r="2.2" fill="#39c46a"/>
@@ -210,7 +288,7 @@ a{color:inherit;text-decoration:none}
           <h2>Desplegar una aplicación<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></h2>
           <p>Sube tu código o elige una app lista para usar, con control total.</p>
         </button>
-        <button class="card c3" type="button">
+        <button class="card c3" type="button" data-t="3">
           <span class="pic"><svg class="ill" viewBox="0 0 260 150" aria-hidden="true"><defs><filter id="sh3" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1b1060" flood-opacity=".18"/></filter></defs><g class="ctr" transform="translate(8 -3)">
 <g filter="url(#sh3)"><rect x="62" y="14" width="136" height="124" rx="10" fill="#fff"/></g>
 <path d="M72 14h116a10 10 0 0 1 10 10v26H62V24a10 10 0 0 1 10-10z" fill="#ff7a1a"/>
@@ -225,7 +303,7 @@ a{color:inherit;text-decoration:none}
           <h2>Potenciar negocios<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></h2>
           <p>Email marketing, sitios, tiendas y hosting para revender.</p>
         </button>
-        <button class="card c4" type="button">
+        <button class="card c4" type="button" data-t="2">
           <span class="pic"><svg class="ill" viewBox="0 0 260 150" aria-hidden="true"><defs><filter id="sh4" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1b1060" flood-opacity=".18"/></filter></defs><g class="ctr" transform="translate(-9 -3)">
 <g filter="url(#sh4)"><rect x="44" y="16" width="108" height="120" rx="10" fill="#170a55"/></g><rect x="52" y="24" width="92" height="22" rx="5" fill="#2a1a73"/><path d="M62 32h39M62 38h39" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="122" cy="35" r="3" fill="#41d6a4"/><circle cx="132" cy="35" r="3" fill="#8f80f7"/><rect x="52" y="51" width="92" height="22" rx="5" fill="#2a1a73"/><path d="M62 59h39M62 65h39" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="122" cy="62" r="3" fill="#41d6a4"/><circle cx="132" cy="62" r="3" fill="#8f80f7"/><rect x="52" y="78" width="92" height="22" rx="5" fill="#2a1a73"/><path d="M62 86h39M62 92h39" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="122" cy="89" r="3" fill="#41d6a4"/><circle cx="132" cy="89" r="3" fill="#8f80f7"/><rect x="52" y="105" width="92" height="22" rx="5" fill="#2a1a73"/><path d="M62 113h39M62 119h39" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="122" cy="116" r="3" fill="#41d6a4"/><circle cx="132" cy="116" r="3" fill="#8f80f7"/>
 <g filter="url(#sh4)"><rect x="148" y="43" width="86" height="93" rx="10" fill="#24137a"/></g><rect x="156" y="51" width="70" height="22" rx="5" fill="#3b29a3"/><path d="M166 59h29M166 65h29" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="204" cy="62" r="3" fill="#41d6a4"/><circle cx="214" cy="62" r="3" fill="#8f80f7"/><rect x="156" y="78" width="70" height="22" rx="5" fill="#3b29a3"/><path d="M166 86h29M166 92h29" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="204" cy="89" r="3" fill="#41d6a4"/><circle cx="214" cy="89" r="3" fill="#8f80f7"/><rect x="156" y="105" width="70" height="22" rx="5" fill="#3b29a3"/><path d="M166 113h29M166 119h29" stroke="rgba(255,255,255,.22)" stroke-width="2.4" stroke-linecap="round"/><circle cx="204" cy="116" r="3" fill="#ffc23f"/><circle cx="214" cy="116" r="3" fill="#8f80f7"/>
@@ -236,8 +314,15 @@ a{color:inherit;text-decoration:none}
         </button>
       </div>
 
+      </div>
+      <div id="v2" hidden>
+        <div class="ptabs2"><div id="ptabs" role="tablist" aria-label="Perfil"></div></div>
+        <div class="hhead"><h1 id="qh">¿Qué necesitas para tu proyecto?</h1><p class="lead">Elige una opción y te ayudamos a hacerla realidad.</p></div>
+        <div class="shelf" id="shelf"></div>
+        <div id="steps"></div>
+      </div>
       <label class="askl" for="q">O cuéntanos con tus palabras</label>
-      <form class="ask" onsubmit="return false">
+      <form class="ask" id="f">
         <svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#g1)" d="M10 2l2.4 7.6L20 12l-7.6 2.4L10 22l-2.4-7.6L0 12l7.6-2.4Z"/><path fill="url(#g1)" d="M20 0l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg>
         <input id="q" type="text" autocomplete="off" aria-label="Cuéntanos qué necesitas">
         <button class="btn-orange" type="submit">Enviar</button>
@@ -256,10 +341,155 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <script>
-(()=>{const q=document.getElementById('q');const P=['Quiero vender mis productos online','Tengo una app en un repo de GitHub','Quiero ofrecer email marketing a mis clientes','Necesito un servidor dedicado para mi empresa','Quiero un correo con el nombre de mi empresa','Necesito una GPU para entrenar un modelo','Necesito hosting para mis clientes','Necesito infraestructura a medida'];
-let i=0,c=0,d=false,t;const tick=()=>{const w=P[i];c+=d?-1:1;q.placeholder=w.slice(0,c);if(!d&&c===w.length){d=true;t=setTimeout(tick,1600);return}if(d&&c===0){d=false;i=(i+1)%P.length}t=setTimeout(tick,d?28:60)};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)q.placeholder=P[0];else tick();
-q.addEventListener('focus',()=>{clearTimeout(t);q.placeholder=P[0]});q.addEventListener('blur',()=>{if(!q.value){c=0;d=false;tick()}});})();
+(()=>{
+const $=x=>document.querySelector(x),$$=x=>[...document.querySelectorAll(x)];
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const U=x=>'https://donweb.com/es-ar/'+x;
+const L=(n,d,u,m)=>({n,d,u:U(u),m});
+const INT=[[
+ {id:'site',n:'Un sitio con IA',s:'SitioSimple arma tu página en minutos.',a:'web',bg:'var(--lav)',q:'¿Cómo lo quieres?',o:[
+  L('Lo creo yo con IA','Diseño, textos e imágenes listos en minutos.','crear-pagina-web'),
+  L('Con tienda incluida','Página y tienda con IA, sin comisión por ventas.','crear-tienda-online')]},
+ {id:'wp',n:'Un sitio WordPress',s:'Temas, plugins y velocidad LiteSpeed.',a:'wp',bg:'var(--sky)',q:'¿Qué necesitas?',o:[
+  L('WordPress Hosting','WordPress preinstalado, rápido y seguro.','wordpress-hosting'),
+  L('Traer mi WordPress','Migración gratis desde cPanel.','cpanel-a-donweb')]},
+ {id:'shop',n:'Una tienda online',s:'Vende online y cobra fácil.',a:'shop',bg:'var(--peach)',q:'¿Con qué herramienta?',o:[
+  L('Tienda con IA','SitioSimple con catálogo, pagos y envíos.','crear-tienda-online'),
+  L('WooCommerce','WordPress optimizado para vender.','hosting-woocommerce')]},
+ {id:'mail',n:'Dominio y correo',s:'Tu nombre en internet y correo con tu marca.',a:'domain',bg:'var(--mint)',q:'¿Qué necesitas?',o:[
+  L('Registrar un dominio','.com.ar, .com y muchos más.','registro-de-dominios'),
+  L('Transferir un dominio','Traer a DonWeb uno que ya existe.','transferencia-dominios'),
+  L('Correo profesional','Casillas con tu dominio y webmail propio.','email-profesional')]}
+],[
+ {id:'app',n:'Un servidor para mi app',s:'Publica tu app: Node.js, Laravel, Python, Docker o tu stack favorito.',a:'node',bg:'var(--mint)',q:'¿Con qué tecnología?',o:[
+  L('Node.js','Node, NPM, PM2, Nginx y Certbot.','cloud-nodejs-hosting','JS'),L('Laravel','PHP, MariaDB, Composer y Nginx.','cloud-laravel-hosting','La'),L('Docker','Docker y Compose listos.','cloud-docker-hosting','Dk'),L('.NET','Framework, Core y MS SQL, con IIS.','windows-hosting','.N'),
+  {x:1,n:'Despliega tu app con IA, en minutos',d:'Conecta tu repositorio y la IA prepara el servidor, instala lo necesario y la pone online. Sin configurar nada a mano.',u:U('cloud-server-con-despliegue-ia'),c:'Probar ahora'}]},
+ {id:'ready',c4:1,n:'Stack, panel o app lista',s:'n8n, Supabase, Coolify, Odoo, cPanel y más, con un clic, listos en minutos.',a:'n8n',bg:'var(--peach)',q:'¿Qué quieres instalar?',o:[
+  'Apps',L('n8n','Automatizar tareas e integrar IA.','cloud-n8n-hosting','n8'),L('OpenClaw','Agentes de IA activos 24/7.','cloud-openclaw-hosting','OC'),L('Odoo','ERP open source listo para usar.','cloud-odoo-hosting','Od'),L('Moodle','Plataforma educativa.','cloud-moodle-hosting','Mo'),L('Directus','Apps y APIs sin código.','cloud-directus-hosting','Di'),L('Strapi','CMS headless.','cloud-strapi-hosting','St'),L('Ghost','Blog y newsletter.','cloud-ghost-hosting','Gh'),
+  'Bases de datos y backends',L('Supabase','Base de datos, auth y APIs.','cloud-supabase-hosting','Sb'),L('MongoDB','Base de datos MongoDB en Cloud.','cloud-mongodb-hosting','Mg'),L('Appwrite','Backend para apps web y mobile.','cloud-appwrite-hosting','Aw'),
+  'Paneles',L('cPanel','El panel líder, con WHM.','cloud-cpanel-hosting','cP'),L('Coolify','Despliegues desde Git.','cloud-coolify-hosting','Co'),L('CloudPanel','Sitios y apps, muy eficiente.','cloud-cloudpanel-hosting','CP'),L('CyberPanel','Con OpenLiteSpeed.','cloud-cyberpanel-hosting','Cy'),L('EasyPanel','Apps en contenedores.','cloud-easypanel-hosting','EP')]},
+ {id:'api',n:'Enviar email y WhatsApp',s:'Confirmaciones, alertas y otros mensajes por API desde tu app.',a:'mailbolt',bg:'var(--sky)',q:'¿Qué necesitas enviar?',o:[
+  L('Email transaccional','Envíos por API o SMTP relay, con EnvíaloSimple.','email-transaccional')]},
+ {id:'gpu',n:'Servidor con GPU para IA',s:'Entrena y corre tus modelos de IA con total control y privacidad.',a:'gpu',bg:'var(--lav)',q:'¿Para qué lo necesitas?',o:[
+  L('Entrenar modelos','Fine-tuning y entrenamiento con GPU dedicada.','servidores-dedicados-gpu'),L('Correr modelos de lenguaje','Inferencia privada de LLM en tu servidor.','servidores-dedicados-gpu'),L('Agentes de IA','Automatizaciones y agentes con GPU propia.','servidores-dedicados-gpu')]}
+],[
+ {id:'cloud',n:'Cloud Servers',s:'Recursos a medida y escalables.',a:'cloud',bg:'var(--sky)',q:'¿Cómo lo quieres?',o:[
+  L('Cloud Server','CPU, RAM y disco a medida, ampliables.','hosting-cloud-servers-vps'),
+  L('Cloud con despliegue IA','La IA prepara el servidor y la app.','cloud-server-con-despliegue-ia')]},
+ {id:'heavy',n:'Dedicados y Bare Metal',s:'Potencia exclusiva para producción.',a:'ded',bg:'var(--butter)',q:'¿Qué tipo de servidor?',o:[
+  L('Servidores dedicados','Bare metal para cargas críticas.','servidores-dedicados'),
+  L('Dedicados con Proxmox','Virtualización propia sobre dedicado.','servidores-dedicados-proxmox')]},
+ {id:'ai',n:'Proyectos con IA (GPU)',s:'Entrenar y correr modelos propios.',a:'gpu',bg:'var(--lav)',q:'¿Qué necesitas?',o:[
+  L('Servidores con GPU','Para entrenar y correr modelos.','servidores-dedicados-gpu'),L('Agentes de IA','OpenClaw listo para usar.','cloud-openclaw-hosting'),L('Despliegue con IA','Apps online con ayuda de la IA.','cloud-server-con-despliegue-ia')]},
+ {id:'custom',n:'Infraestructura a medida',s:'Arquitectura junto al equipo técnico.',a:'custom',bg:'var(--peach)',q:'¿Por dónde empezar?',o:[
+  L('Diseño de arquitectura','Un plan a medida, junto a nuestros especialistas.','infraestructura-a-medida'),L('Arma tu propio cloud','Virtualización propia con Proxmox sobre dedicado.','servidores-dedicados-proxmox')]}
+],[
+ {id:'ag-emkt',n:'Email marketing',s:'Campañas y envíos para tus clientes.',a:'emkt',bg:'var(--butter)',q:'¿Qué tipo de envío?',o:[
+  L('Campañas y newsletters','Email marketing con EnvíaloSimple.','email-marketing'),
+  L('Avisos automáticos','Email transaccional para webs y apps.','email-transaccional')]},
+ {id:'ag-sites',n:'Sitios y tiendas',s:'Para tus clientes, con tu marca.',a:'resell',bg:'var(--lav)',q:'¿Cómo los quieres armar?',o:[
+  L('Con IA, para revender','SitioSimple con tu marca para tus clientes.','revende-sitios-web'),
+  L('Con WordPress','Hosting WordPress para cada cliente.','wordpress-hosting')]},
+ {id:'ag-host',n:'Hosting',s:'Cloud con marca propia para tus clientes.',a:'webh',bg:'var(--sky)',q:'¿Qué necesitas?',o:[
+  L('Hosting con marca propia','Cloud para agencias y revendedores.','cloud-hosting-para-revendedores-agencias'),
+  L('Traer sitios de clientes','Migración gratis desde cPanel.','cpanel-a-donweb')]},
+ {id:'ag-ssl',n:'SSL',s:'Certificados para los sitios de tus clientes.',a:'ssl',bg:'var(--mint)',q:'¿Cuántos necesitas?',o:[
+  L('Para un sitio','Certificado SSL individual, listo en minutos.','certificados-ssl'),
+  L('En cantidad, para revender','Precios por volumen para tus clientes.','certificados-ssl-revendedores')]}
+]];
+const TABS=['Emprendedores','Desarrolladores','Empresas','Agencias'],ORDER=[0,1,3,2];
+const QS=Array(4).fill('¿Qué necesitas para tu proyecto?');
+const GC={'var(--lav)':'g-lav','var(--sky)':'g-sky','var(--peach)':'g-peach','var(--mint)':'g-mint','var(--butter)':'g-butter'};
+const MONO=['g-lav','g-sky','g-mint','g-peach'];
+const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={
+web:I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13.5h6M7 16.5h4"/>'),
+wp:I('<circle cx="12" cy="12" r="9"/><path d="M6.5 8.5l3.3 8.5 2.2-6 2.2 6 3.3-8.5M5.5 8.5h3M15.5 8.5h3"/>'),
+shop:I('<path d="M4 8h16l-1.4 12H5.4z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>'),
+domain:I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'),
+node:I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15.5H17"/>'),
+n8n:I('<circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="6.5" r="2.3"/><circle cx="19" cy="17.5" r="2.3"/><path d="M7.3 12h2.4M14.1 11l2.9-3.3M14.1 13l2.9 3.3"/>'),
+mailbolt:I('<rect x="3" y="6" width="14" height="11" rx="2"/><path d="M3.5 7l6.5 5 6.5-5"/><path d="M20 4l-2.2 4.5H21L18.3 14"/>'),
+gpu:I('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>'),
+cloud:I('<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.4 9.2 4.7 4.7 0 0 0 7 18.5z"/>'),
+ded:I('<rect x="4" y="3.5" width="16" height="5" rx="1.5"/><rect x="4" y="9.5" width="16" height="5" rx="1.5"/><rect x="4" y="15.5" width="16" height="5" rx="1.5"/><path d="M7.5 6h.01M7.5 12h.01M7.5 18h.01" stroke-width="2.6"/>'),
+custom:I('<rect x="8.5" y="3" width="7" height="5" rx="1.3"/><rect x="4" y="10" width="16" height="4.5" rx="1.3"/><rect x="4" y="16.5" width="7" height="4.5" rx="1.3"/><rect x="13" y="16.5" width="7" height="4.5" rx="1.3"/>'),
+emkt:I('<path d="M3 10v4h3l8 5V5L6 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M20 6.5a7.5 7.5 0 0 1 0 11"/>'),
+resell:I('<rect x="7" y="3.5" width="14" height="11" rx="2"/><path d="M4 8v10a2.5 2.5 0 0 0 2.5 2.5H16"/><path d="M7 7.5h14"/>'),
+webh:I('<rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/><path d="M7 7.5h.01M7 16.5h.01" stroke-width="2.6"/><path d="M11 7.5h6M11 16.5h6"/>'),
+ssl:I('<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.3 11V9.6a1.7 1.7 0 0 1 3.4 0V11"/>')};
+const AR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>';
+const GO='<i class="go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#g1)" d="M10 2l2.4 7.6L20 12l-7.6 2.4L10 22l-2.4-7.6L0 12l7.6-2.4Z"/><path fill="url(#g1)" d="M20 0l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg>';
+const v1=$('#v1'),v2=$('#v2'),steps=$('#steps'),q=$('#q');
+let tab=0,cur='';
+const toStep2=()=>{if(!v2.hidden)return;v1.hidden=true;v2.hidden=false};
+$('#ptabs').innerHTML=ORDER.map(i=>`<button type="button" role="tab" data-t="${i}">${TABS[i]}</button>`).join('');
+const shelf=()=>{$('#shelf').innerHTML=INT[tab].map((it,i)=>`<button class="tl ${GC[it.bg]||'g-lav'}${it.id===cur?' on':''}" type="button" data-k="${it.id}" style="--i:${i}"><span class="ti">${ICON[it.a]||ICON.web}</span><b>${esc(it.n)}${AR}</b><span class="s">${esc(it.s)}</span></button>`).join('')};
+const setTab=i=>{tab=i;$('#qh').textContent=QS[i];$$('#ptabs button').forEach(b=>{const on=+b.dataset.t===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});{const d=$('.ptabs2'),bt=d.querySelector('.on');if(bt&&d.scrollWidth>d.clientWidth)d.scrollLeft+=bt.getBoundingClientRect().left-d.getBoundingClientRect().left-(d.clientWidth-bt.offsetWidth)/2}shelf();rt(i)};
+const closeSteps=()=>{steps.innerHTML='';cur='';$$('.tl').forEach(t=>t.classList.remove('on'))};
+const goLink=u=>window.open(u,'_blank','noopener');
+const head=qq=>`<div class="sh"><h3>${esc(qq)}</h3><button class="x" type="button" data-close>Cerrar</button></div>`;
+const step2=it=>{if(!it)return;if(it.u){closeSteps();return goLink(it.u)}cur=it.id;$$('.tl').forEach(t=>t.classList.toggle('on',t.dataset.k===it.id));
+const nn=it.o.filter(o=>typeof o!=='string'&&!o.x).length,cols=it.c4?4:nn<=4?Math.max(nn,2):3;
+steps.innerHTML=`<div class="stp" id="s2">${head(it.q)}<div class="chs" style="--cols:${cols}">${it.o.map((o,i)=>typeof o==='string'?`<p class="cg">${esc(o)}</p>`:o.x?`<a class="chx" href="${o.u}" target="_blank" rel="noopener"><span class="sp">${SPK}</span><span class="tx"><b>${esc(o.n)}</b><span>${esc(o.d)}</span></span><span class="btn-orange">${esc(o.c)}</span></a>`:`<a class="ch" href="${o.u}" target="_blank" rel="noopener">${o.m?`<span class="mono ${MONO[i%4]}">${esc(o.m)}</span>`:''}<span class="tx"><b>${esc(o.n)}</b><span class="d">${esc(o.d)}</span></span>${GO}</a>`).join('')}</div></div>`;
+$('#s2').scrollIntoView({behavior:'smooth',block:'nearest'})};
+const open=(t,id)=>{toStep2();setTab(t);step2(INT[t].find(x=>x.id===id))};
+const normDom=v=>v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('.')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]/g,'');
+const domains=n=>{toStep2();closeSteps();steps.innerHTML=`<div class="stp" id="s2">${head('Estas opciones están libres')}<div class="dl">${[n+'.com.ar',n+'.com',n+'.ar',n+'.site'].map(d=>`<div><b>${esc(d)}</b><button class="btn-orange" type="button">Lo quiero</button></div>`).join('')}</div></div>`;$('#s2').scrollIntoView({behavior:'smooth',block:'nearest'})};
+const read=t=>{const s=t.toLowerCase();
+if(/dominio|nombre/.test(s)){const n=(s.match(/para (mi |la |el |un |una )?([\p{L}\d]+)/u)||[])[2]||'miproyecto';return domains(normDom(n)||'miproyecto')}
+if(/n8n|odoo|moodle|directus|strapi|openclaw/.test(s))return open(1,'ready');
+if(/whatsapp|transaccional|smtp/.test(s))return open(1,'api');
+if(/cpanel|panel|coolify|supabase|mongo|appwrite/.test(s))return open(1,'ready');
+if(/gpu|modelo|llm|entrenar/.test(s))return open(1,'gpu');
+if(/servidor/.test(s)&&/mudar|migrar|pasar|traer/.test(s))return open(2,'cloud');
+if(/github|gitlab|bitbucket|repo|app|java|node|laravel|docker|\.net|python/.test(s))return open(1,'app');
+if(/gpu|\bia\b|modelo/.test(s))return open(2,'ai');
+if(/revend|agencia/.test(s))return open(3,'ag-host');
+if(/dedicad|bare metal/.test(s))return open(2,'heavy');
+if(/pasar|migrar|mudar|traer/.test(s))return open(0,'wp');
+if(/wordpress/.test(s)&&!/woocommerce|tienda/.test(s))return open(0,'wp');
+if(/tienda|vender|venta|woocommerce/.test(s))return open(0,'shop');
+if(/newsletter|campa[ñn]a|marketing|env[ií]o/.test(s))return open(3,'ag-emkt');
+if(/correo|mail|casilla/.test(s))return open(0,'mail');
+open(0,'site')};
+const TYPES=[
+['quiero vender mis productos online','necesito una página para mi negocio','quiero crear mi sitio con IA','tengo un WordPress y quiero migrarlo','quiero un correo con el nombre de mi empresa','no sé por dónde empezar con mi sitio','necesito un dominio para mi marca','quiero una tienda con mi propio dominio','mi sitio dice «no seguro» y necesito un SSL','necesito una web para mostrar mi portfolio'],
+['tengo una app en un repo de GitHub','quiero automatizar tareas con n8n','necesito un servidor para mi app en Node.js','quiero instalar Moodle para mis cursos','necesito una GPU para entrenar un modelo','quiero correr un modelo de IA en mi servidor','quiero migrar mi proyecto a DonWeb','quiero desplegar mi app con Docker','tengo un proyecto en Laravel, ¿dónde lo alojo?','hice una app con IA y quiero publicarla'],
+['necesito servidores con alta disponibilidad','quiero pasar mis servidores físicos a la nube','necesito un servidor dedicado para mi empresa','busco un servidor con GPU para IA','tengo un ERP y necesito dónde alojarlo','necesito servidores Windows para mi empresa','necesito infraestructura a medida','busco cambiar de proveedor de servidores','necesito entornos de pruebas y de producción','mi sistema creció y necesito más capacidad'],
+['quiero ofrecer email marketing a mis clientes','necesito hosting para mis clientes','quiero revender sitios web a mis clientes','administro 20 sitios de clientes en un panel','necesito SSL para todos mis clientes','enviar campañas de email para varios clientes','soy revendedor de hosting y busco proveedor','mi agencia arma tiendas online para clientes','necesito dominios para mis clientes','quiero migrar los sitios de mis clientes']].map(a=>a.map(s=>s.charAt(0).toUpperCase()+s.slice(1)));
+let TYPE=TYPES[0],ti=0,ci=0,del=false,tm;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{const w=TYPE[ti];ci+=del?-1:1;q.placeholder=w.slice(0,ci);if(!del&&ci===w.length){del=true;tm=setTimeout(tick,1600);return}if(del&&ci===0){del=false;ti=(ti+1)%TYPE.length}tm=setTimeout(tick,del?28:60)};
+const stop=()=>{clearTimeout(tm);q.placeholder=TYPE[0]};
+function rt(i){TYPE=TYPES[i]||TYPES[0];ti=0;ci=0;del=false;clearTimeout(tm);if(!reduce&&document.activeElement!==q)tick();else q.placeholder=TYPE[0]}
+q.addEventListener('focus',stop);q.addEventListener('blur',()=>{if(!q.value)rt(tab)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();stop();if(!q.value)q.value=TYPE[0];read(q.value)});
+$('#dbar').addEventListener('submit',e=>{e.preventDefault();const n=normDom($('#dn').value);if(!n){$('#dn').focus();return}domains(n)});
+const pickTab=i=>{
+const hero=$('#hero'),cards=$$('.cards .card').sort((a,b)=>a.dataset.t-b.dataset.t),from=cards.map(c=>c.getBoundingClientRect());
+if(reduce){toStep2();setTab(i);closeSteps();return}
+const heads=[$('#v1 h1'),$('#v1 .lead')].map(e=>{const r=e.getBoundingClientRect(),c=e.cloneNode(true);const cs0=getComputedStyle(e);Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,zIndex:29,pointerEvents:'none',color:cs0.color,textAlign:'center',font:cs0.font,letterSpacing:cs0.letterSpacing});c.removeAttribute('id');document.body.appendChild(c);return c});
+const h0=hero.offsetHeight;hero.classList.add('land');clearTimeout(hero._t);hero._t=setTimeout(()=>hero.classList.remove('land'),2000);
+toStep2();closeSteps();setTab(i);
+const h1=hero.offsetHeight;hero.animate([{height:h0+'px'},{height:h1+'px'}],{duration:900,easing:'cubic-bezier(.65,0,.25,1)'});
+heads.forEach(c=>c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-36px)'}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>c.remove());
+const btns=$$('#ptabs button').sort((a,b)=>a.dataset.t-b.dataset.t);btns.forEach(b=>b.style.visibility='hidden');
+btns.forEach((b,k)=>{const a=from[k],z=b.getBoundingClientRect(),cs=getComputedStyle(b),g=document.createElement('div'),inner=cards[k].cloneNode(true),lab=document.createElement('span');
+g.className='flyp';inner.removeAttribute('data-t');Object.assign(inner.style,{width:a.width+'px',height:a.height+'px'});lab.className='flyl';lab.textContent=TABS[k];
+g.append(inner,lab);const bgTo=cs.backgroundColor==='rgba(0, 0, 0, 0)'?'rgba(255,255,255,0)':cs.backgroundColor;
+const A={left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:getComputedStyle(cards[k]).borderRadius,background:'#fff'};Object.assign(g.style,A);document.body.appendChild(g);
+const T=950,d=k*70;
+g.animate([A,{...A,offset:.18,top:(a.top+8)+'px'},{left:z.left+'px',top:z.top+'px',width:z.width+'px',height:z.height+'px',borderRadius:(z.height/2)+'px',background:bgTo,boxShadow:'0 0 0 rgba(0,0,0,0)'}],{duration:T,delay:d,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}).onfinish=()=>{b.style.visibility='';g.remove()};
+inner.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.8)'}],{duration:T*.45,delay:d+T*.12,easing:'ease-in',fill:'forwards'});
+lab.animate([{opacity:0,color:'#3a3f4e',fontWeight:cs.fontWeight},{offset:.5,opacity:0,color:'#3a3f4e'},{opacity:1,color:cs.color}],{duration:T,delay:d,fill:'forwards'})})};
+document.querySelector('.cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pickTab(+c.dataset.t)});
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeSteps();setTab(+b.dataset.t)});
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.tl');if(!b)return;if(b.dataset.k===cur)return closeSteps();step2(INT[tab].find(x=>x.id===b.dataset.k))});
+steps.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSteps()});
+setTab(0);
+})();
 </script>
 </body>
 </html>
